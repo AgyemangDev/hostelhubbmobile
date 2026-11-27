@@ -30,10 +30,11 @@ const slides = [
   },
   {
     id: "3",
-    title: "Shop Student Essentials",
+    title: "Laundry and Student Essentials",
     description:
-      "Get all your student must-haves from verified sellers right within the app.",
-    image: require("../../assets/images/Shopping.gif"),
+      "Free laundry pickup and delivery for KNUST students, plus everyday must-haves from the student shop.",
+    image: require("../../assets/images/Laundry.gif"),
+    photo: true,
   },
   {
     id: "4",
@@ -76,7 +77,7 @@ const FirstWelcomeScreen = () => {
         viewabilityConfig={{ viewAreaCoveragePercentThreshold: 50 }}
         renderItem={({ item }) => (
           <View style={[styles.slide, { width }]}>
-            <Image source={item.image} style={styles.image} resizeMode="contain" />
+            <Image source={item.image} style={[styles.image, item.photo && styles.photo]} resizeMode={item.photo ? "cover" : "contain"} />
             <Text style={styles.title}>{item.title}</Text>
             <Text style={styles.description}>{item.description}</Text>
           </View>
@@ -122,6 +123,12 @@ const styles = StyleSheet.create({
   image: {
     width: width * 0.8,
     height: width * 0.8,
+  },
+  // Photos (unlike the illustrations) get a smaller rounded frame.
+  photo: {
+    width: width * 0.7,
+    height: width * 0.7,
+    borderRadius: 32,
   },
   title: {
     fontSize: 24,

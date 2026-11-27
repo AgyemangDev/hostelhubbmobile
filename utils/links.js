@@ -79,6 +79,7 @@ const ROUTES = [
   [/^\/wallet$/, () => "/wallet"],
   [/^\/laundry\/orders\/([^/]+)$/, ([id]) => `/laundry/orders/${enc(id)}`],
   [/^\/laundry$/, () => "/laundry"],
+  [/^\/shop$/, () => "/(categories)/(shop)"],
   [/^\/complaints\/([^/]+)$/, ([id]) => `/complaints/${enc(id)}`],
   [/^\/complaints$/, () => "/complaints"],
   [/^\/notifications$/, () => "/NotificationScreen"],
