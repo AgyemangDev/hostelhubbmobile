@@ -1,11 +1,15 @@
 import { useState, useEffect, useCallback, useRef, useContext } from "react";
 import { UserContext } from "../../context/UserContext";
 import API_BASE_URL from "../../utils/api/api";
+import { cachedGet, peekCached } from "../../utils/apiCache";
+
+// Pages are kept on the device for this long; pull to refresh checks now.
+const MAX_AGE_MS = 10 * 60 * 1000;
 
 const PAGE_SIZE = 20;
 
 export const useAccommodations = () => {
-  const { userInfo, user } = useContext(UserContext);
+  const { userInfo } = useContext(UserContext);
   const selectedUniversity = userInfo?.institution; // optional now
 
   const [accommodations, setAccommodations] = useState([]);
@@ -15,7 +19,7 @@ export const useAccommodations = () => {
   const [error, setError] = useState(null);
   const loadingRef = useRef(false);
 
-  const fetchPage = useCallback(async (pageNumber = 0, replace = false) => {
+  const fetchPage = useCallback(async (pageNumber = 0, replace = false, force = false) => {
     if (!replace && loadingRef.current) return;
 
     try {
@@ -23,26 +27,19 @@ export const useAccommodations = () => {
       setLoading(true);
       setError(null);
 
-      // Build URL — institution is optional
-      const params = new URLSearchParams({ page: pageNumber, pageSize: PAGE_SIZE });
+      // Institution is optional; the endpoint is public, so no sign-in needed.
+      const params = new URLSearchParams({ page: pageNumber, pageSize: PAGE_SIZE, fields: 'card' });
       if (selectedUniversity) params.append('institution', selectedUniversity);
+      const url = `${API_BASE_URL}/api/accommodations?${params}`;
 
-      // Auth header is optional — attach only if logged in
-      const headers = { 'Content-Type': 'application/json' };
-      if (user) {
-        const idToken = await user.getIdToken(false);
-        headers['Authorization'] = `Bearer ${idToken}`;
+      // First page: draw the saved copy immediately while checking for changes.
+      if (pageNumber === 0 && replace && !force) {
+        const saved = await peekCached(url);
+        if (saved?.data?.length) setAccommodations(saved.data);
       }
 
-      const response = await fetch(`${API_BASE_URL}/api/accommodations?${params}`, { headers });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Failed to fetch accommodations');
-      }
-
-      const result = await response.json();
-      const data = result.data || [];
+      const { data: result } = await cachedGet(url, { maxAgeMs: MAX_AGE_MS, force });
+      const data = result?.data || [];
 
       replace ? setAccommodations(data) : setAccommodations(prev => [...prev, ...data]);
       setPage(pageNumber);
@@ -54,7 +51,7 @@ export const useAccommodations = () => {
       loadingRef.current = false;
       setLoading(false);
     }
-  }, [selectedUniversity, user]);
+  }, [selectedUniversity]);
 
   useEffect(() => {
     setAccommodations([]);
@@ -69,7 +66,7 @@ export const useAccommodations = () => {
   }, [page, hasMore, fetchPage]);
 
   const refresh = useCallback(() => {
-    if (!loadingRef.current) { setHasMore(true); fetchPage(0, true); }
+    if (!loadingRef.current) { setHasMore(true); fetchPage(0, true, true); }
   }, [fetchPage]);
 
   return { accommodations, loading, error, hasMore, loadMore, refresh, selectedUniversity };

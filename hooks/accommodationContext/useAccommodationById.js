@@ -1,57 +1,56 @@
-import { useEffect, useState, useContext } from "react";
-import { UserContext } from "../../context/UserContext";
+import { useEffect, useState } from "react";
 import API_BASE_URL from "../../utils/api/api";
+import { cachedGet, peekCached } from "../../utils/apiCache";
 
+// A hostel's page rarely changes; the server clears its own copy when the
+// owner edits it, and the phone checks back after this long.
+const MAX_AGE_MS = 10 * 60 * 1000;
+
+/**
+ * One hostel. Opens instantly from the copy saved on this device, then checks
+ * for changes only when that copy is older than 10 minutes. Listing details
+ * are public, so no sign-in is needed (shared links work for everyone).
+ */
 export const useAccommodationById = (accommodationId) => {
-  const { user } = useContext(UserContext);
   const [accommodation, setAccommodation] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Listing details are public, so shared links open for signed-out
-    // visitors too; the token is sent when there is one.
     if (!accommodationId) {
       setLoading(false);
-      return;
+      return undefined;
     }
+    let active = true;
+    const url = `${API_BASE_URL}/api/accommodations/${accommodationId}`;
 
-    const fetchAccommodation = async () => {
-      setLoading(true);
-
-      try {
-        const idToken = user ? await user.getIdToken(false) : null;
-
-        // Call backend API
-        const response = await fetch(
-          `${API_BASE_URL}/api/accommodations/${accommodationId}`,
-          {
-            method: 'GET',
-            headers: {
-              ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
-              'Content-Type': 'application/json',
-            },
-          }
-        );
-
-        if (!response.ok) {
-          const errorData = await response.json();
-          throw new Error(errorData.error || 'Failed to fetch accommodation');
-        }
-
-        const result = await response.json();
-        setAccommodation(result.data);
-      } catch (err) {
-        console.error('Accommodation by ID error:', err);
-        setError(err.message);
-        setAccommodation(null);
-      } finally {
+    (async () => {
+      setError(null);
+      const saved = await peekCached(url);
+      if (active && saved?.data) {
+        setAccommodation(saved.data);
         setLoading(false);
+      } else if (active) {
+        setLoading(true);
       }
-    };
+      try {
+        const { data } = await cachedGet(url, { maxAgeMs: MAX_AGE_MS });
+        if (active) setAccommodation(data?.data || null);
+      } catch (err) {
+        console.error("Accommodation by ID error:", err);
+        if (active && !saved?.data) {
+          setError(err.message);
+          setAccommodation(null);
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
 
-    fetchAccommodation();
-  }, [accommodationId, user]);
+    return () => {
+      active = false;
+    };
+  }, [accommodationId]);
 
   return { accommodation, loading, error };
 };

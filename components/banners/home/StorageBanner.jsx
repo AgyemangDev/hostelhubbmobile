@@ -1,81 +1,48 @@
-import {
-  View,
-  Text,
-  Image,
-  StyleSheet,
-  Dimensions,
-  Platform,
-} from "react-native";
+import { View, Text, Image, StyleSheet, Dimensions, Platform } from "react-native";
 import { useRouter } from "expo-router";
 import { Feather } from "@expo/vector-icons";
-import { BlurView } from "expo-blur";
+import { LinearGradient } from "expo-linear-gradient";
 import { Button, PressableScale } from "../../ui";
 import { colors } from "../../../constants/theme";
 
 const { width } = Dimensions.get("window");
 
+const ACTIONS = {
+  laundry: { text: "Start Laundry", route: "/laundry" },
+  storage: { text: "Store Now", route: "(StorageForm)" },
+  transport: { text: "Travel Now", route: "/(categories)/(transport)" },
+  shop: { text: "Shop Now", route: "(shop)" },
+  accommodation: { text: "Reserve Now", route: "(hostels)" },
+};
+
+/**
+ * One slide in the home carousel. The photo stays sharp; a dark gradient
+ * rises from the bottom so the white text on top is easy to read.
+ */
 const StorageBanner = ({ facility }) => {
   const router = useRouter();
-
-  // Determine button text & route based on facility type
-  const getButtonInfo = () => {
-    switch (facility.type) {
-      case "storage":
-        return { text: "Store Now", route: "(StorageForm)" };
-      case "transport":
-        return { text: "Travel Now", route: "/(categories)/(transport)" };
-      case "shop":
-        return { text: "Shop Now", route: "(shop)" };
-      case "accommodation":
-        return { text: "Reserve Now", route: "(hostels)" };
-      default:
-        return { text: "Reserve Now", route: "(StorageForm)" };
-    }
-  };
-
-  const { text: buttonText, route: buttonRoute } = getButtonInfo();
-
-  const handlePress = () => {
-    router.push({ pathname: buttonRoute });
-  };
+  const { text: buttonText, route } = ACTIONS[facility.type] || ACTIONS.storage;
+  const go = () => router.push({ pathname: route });
 
   return (
-    <PressableScale style={styles.container} onPress={handlePress} accessibilityRole="button">
-      <Image
-        source={{ uri: facility.imageUrl }}
-        style={styles.image}
-        resizeMode="cover"
+    <PressableScale style={styles.container} onPress={go} accessibilityRole="button" accessibilityLabel={`${facility.name}. ${buttonText}`}>
+      <Image source={facility.image || { uri: facility.imageUrl }} style={styles.image} resizeMode="cover" />
+      <LinearGradient
+        colors={["rgba(4,48,43,0)", "rgba(4,48,43,0.55)", "rgba(4,32,29,0.92)"]}
+        locations={[0, 0.45, 1]}
+        style={styles.scrim}
+        pointerEvents="none"
       />
-
-      {/* Overlay content with blur background */}
-      <View style={styles.overlayContainer}>
-        <BlurView 
-          intensity={10} 
-          style={styles.blurContainer}
-          tint="dark"
-        >
-          <View style={styles.contentContainer}>
-            <View style={styles.headerContainer}>
-              <Text style={styles.name} numberOfLines={1}>
-                {facility.name}
-              </Text>
-              <Text style={styles.price}>{facility.price}</Text>
-            </View>
-
-            <Text style={styles.description} numberOfLines={3}>
-              {facility.description}
-            </Text>
-
-            <View style={styles.detailsContainer}>
-              <View style={styles.detailItem}>
-                <Feather name="map-pin" size={14} color={colors.textInverse} />
-                <Text style={styles.detailText}>{facility.location}</Text>
-              </View>
-
-              <Button title={buttonText} icon="arrow-forward" iconPosition="right" size="sm" compact onPress={handlePress} style={{ alignSelf: "flex-start" }} />
-            </View>
+      <View style={styles.content}>
+        <Text style={styles.name} numberOfLines={1}>{facility.name}</Text>
+        <Text style={styles.description} numberOfLines={2}>{facility.description}</Text>
+        <View style={styles.footer}>
+          <View style={styles.location}>
+            <Feather name="map-pin" size={13} color={colors.textInverse} />
+            <Text style={styles.locationText} numberOfLines={1}>{facility.location}</Text>
           </View>
-        </BlurView>
+          <Button title={buttonText} icon="arrow-forward" iconPosition="right" size="sm" compact onPress={go} />
+        </View>
       </View>
     </PressableScale>
   );
@@ -83,106 +50,28 @@ const StorageBanner = ({ facility }) => {
 
 export default StorageBanner;
 
+const shadow = { textShadowColor: "rgba(0,0,0,0.45)", textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 4 };
+
 const styles = StyleSheet.create({
   container: {
     width: width - 32,
-    backgroundColor: colors.surface,
-    borderRadius: 10,
+    height: 200,
     marginVertical: 10,
     marginHorizontal: 16,
+    borderRadius: 16,
     overflow: "hidden",
-    height: 200, // Fixed height for compact look
+    backgroundColor: colors.fill,
     ...Platform.select({
-      ios: {
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.1,
-        shadowRadius: 5,
-      },
-      android: {
-        elevation: 4,
-      },
+      ios: { shadowColor: "#000", shadowOffset: { width: 0, height: 3 }, shadowOpacity: 0.1, shadowRadius: 6 },
+      android: { elevation: 4 },
     }),
   },
-  pressed: {
-    opacity: 0.96,
-    transform: [{ scale: 0.97 }],
-  },
-  image: {
-    width: "100%",
-    height: "100%",
-    backgroundColor: colors.fill,
-    position: "absolute",
-  },
-  overlayContainer: {
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: 110, // Overlay height
-  },
-  blurContainer: {
-    flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.3)", // Fallback for Android
-  },
-  contentContainer: {
-    flex: 1,
-    padding: 12,
-    justifyContent: "space-between",
-  },
-  headerContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 4,
-  },
-  name: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: colors.textInverse,
-    flex: 1,
-    marginRight: 10,
-  },
-  price: {
-    fontSize: 14,
-    fontWeight: "600",
-    color: colors.textInverse,
-  },
-  description: {
-    fontSize: 12,
-    color: "#f0f0f0",
-    marginBottom: 6,
-    lineHeight: 16,
-  },
-  detailsContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom:30
-  },
-  detailItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    flex: 1,
-  },
-  detailText: {
-    fontSize: 11,
-    color: "#f0f0f0",
-    marginLeft: 4,
-  },
-  reserveButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "rgba(124, 27, 29, 0.9)",
-    paddingVertical: 6,
-    paddingHorizontal: 12,
-    borderRadius: 6,
-  },
-  reserveButtonText: {
-    color: colors.textInverse,
-    fontSize: 12,
-    fontWeight: "600",
-    marginRight: 4,
-  },
+  image: { ...StyleSheet.absoluteFillObject, width: "100%", height: "100%" },
+  scrim: { position: "absolute", left: 0, right: 0, bottom: 0, height: "80%" },
+  content: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 16, paddingBottom: 14, gap: 4 },
+  name: { fontSize: 17, fontWeight: "800", color: colors.textInverse, ...shadow },
+  description: { fontSize: 13, lineHeight: 18, color: "rgba(255,255,255,0.92)", ...shadow },
+  footer: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10, marginTop: 6 },
+  location: { flexDirection: "row", alignItems: "center", gap: 4, flex: 1 },
+  locationText: { fontSize: 12, fontWeight: "600", color: colors.textInverse, ...shadow },
 });

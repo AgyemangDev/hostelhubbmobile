@@ -21,7 +21,7 @@ export const useAccommodationSearch = (searchQuery) => {
       setLoading(true);
       setError(null);
       try {
-        const params = new URLSearchParams({ query: searchQuery });
+        const params = new URLSearchParams({ query: searchQuery, fields: 'card' });
         if (selectedUniversity) params.append('institution', selectedUniversity);
 
         const headers = { 'Content-Type': 'application/json' };

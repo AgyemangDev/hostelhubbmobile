@@ -1,4 +1,5 @@
 import API_BASE_URL from "./api";
+import { cachedGet } from "../apiCache";
 
 const CACHE_MS = 30 * 60 * 1000;
 let cached = null;
@@ -10,9 +11,8 @@ let cached = null;
 export async function getSchools() {
   if (cached && cached.expires > Date.now()) return cached.schools;
   try {
-    const res = await fetch(`${API_BASE_URL}/api/schools`);
-    if (!res.ok) return cached?.schools || [];
-    const data = await res.json();
+    // Saved on the device for a day; schools change a few times a term.
+    const { data } = await cachedGet(`${API_BASE_URL}/api/schools`, { maxAgeMs: 24 * 60 * 60 * 1000 });
     const schools = Array.isArray(data?.schools) ? data.schools : [];
     cached = { schools, expires: Date.now() + CACHE_MS };
     return schools;

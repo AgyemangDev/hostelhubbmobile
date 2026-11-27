@@ -22,6 +22,7 @@
 //   /bookings/transport/:groupRef                 -> bus ticket
 //   /wallet                                       -> wallet & withdrawals
 //   /complaints/:id                               -> a complaint thread
+//   /laundry, /laundry/orders/:id                 -> laundry order flow, one laundry order
 //   /notifications                                -> notification list
 //   /refer/:code                                  -> home (code saved by _layout)
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -76,6 +77,8 @@ const ROUTES = [
   [/^\/bookings\/storage\/([^/]+)$/, ([id]) => `/(tabs)/(bookings)/StorageBookingDetails?${q({ id })}`],
   [/^\/bookings$/, () => "/(tabs)/(bookings)"],
   [/^\/wallet$/, () => "/wallet"],
+  [/^\/laundry\/orders\/([^/]+)$/, ([id]) => `/laundry/orders/${enc(id)}`],
+  [/^\/laundry$/, () => "/laundry"],
   [/^\/complaints\/([^/]+)$/, ([id]) => `/complaints/${enc(id)}`],
   [/^\/complaints$/, () => "/complaints"],
   [/^\/notifications$/, () => "/NotificationScreen"],
@@ -86,7 +89,7 @@ const ROUTES = [
 
 // Screens that only make sense signed in. If the user isn't, the link is
 // remembered and opened right after they log in (see MainLayout).
-const NEEDS_LOGIN = [/^\/bookings/, /^\/wallet$/, /^\/transport\/tickets\//, /^\/complaints/, /^\/notifications$/];
+const NEEDS_LOGIN = [/^\/laundry\/orders/, /^\/bookings/, /^\/wallet$/, /^\/transport\/tickets\//, /^\/complaints/, /^\/notifications$/];
 
 /**
  * Maps a link to an app route string, or null if it shouldn't navigate.

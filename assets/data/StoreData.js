@@ -1,5 +1,14 @@
 export default [
   {
+    id: "laundry",
+    type: "laundry",
+    name: "Hostelhubb Laundry",
+    image: require("../images/laundry-banner.jpg"),
+    description:
+      "Free pickup and delivery for KNUST students. Choose your items, pay in the app, and get your clothes back clean.",
+    location: "Kumasi, KNUST",
+  },
+  {
     id: "1",
     type: "storage", // storage type
     name: "Hostelhubb Storage Reservation",
@@ -27,16 +36,6 @@ export default [
       "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/1d/bd/1c/view-from-2nd-level.jpg?w=900&h=500&s=1",
     description:
       "All your daily essentials in one place — fashion, stationery, and supplies tailored for students.",
-    location: "Kumasi, KNUST",
-  },
-  {
-    id: "4",
-    type: "accommodation", // accommodation type
-    name: "Hostelhubb Student Accommodation",
-    imageUrl:
-      "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/8b/80/2f/agoo-hostel.jpg?w=700&h=-1&s=1",
-    description:
-      "Comfortable, affordable, and secure accommodation options specifically for students.",
     location: "Kumasi, KNUST",
   },
 ];
