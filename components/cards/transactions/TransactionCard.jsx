@@ -20,6 +20,13 @@ const TransactionCard = ({
         return "Hostelhubb Subscription";
       case "Storage Payment":
         return "Storage Payment";
+      case "Laundry Payment":
+        return "Laundry Payment";
+      case "Transport Booking":
+        return "Bus Ticket";
+      case "Referral Bonus":
+      case "Storage Referral Bonus":
+        return "Referral Bonus";
       case "Deposit":
         return "Deposit to Wallet";
       case "Shop Purchase":
@@ -29,7 +36,8 @@ const TransactionCard = ({
       case "Subscription":
         return "6 Months Subscription";       
       default:
-        return "Referral Bonus";
+        // Never guess: an unknown type used to show as "Referral Bonus".
+        return method || "Payment";
     }
   };
 
