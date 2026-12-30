@@ -3,11 +3,17 @@ import { Card, DetailRow, Eyebrow } from "../../ui";
 import { money } from "../../../utils/formatMoney";
 import { space } from "../../../constants/theme";
 
-/** What the student pays now. Paystack is the only payment path, so it's one line. */
-export default function AmountSection({ amount }) {
+/**
+ * What the student pays, line by line. `price` is the hostel's own price;
+ * `amount` is the total charged (price plus HostelHubb's service fee).
+ */
+export default function AmountSection({ price, amount }) {
+  const hasPrice = Number(price) > 0;
   return (
     <Card style={{ gap: space.xxs }}>
-      <Eyebrow style={{ marginBottom: space.xs }}>AMOUNT DUE</Eyebrow>
+      <Eyebrow style={{ marginBottom: space.xs }}>PAYMENT</Eyebrow>
+      {hasPrice ? <DetailRow label="Room price" value={money(price)} /> : null}
+      {hasPrice ? <DetailRow label="HostelHubb service fee (5%)" value={money(amount - price)} /> : null}
       <DetailRow variant="total" label="Total" value={money(amount)} />
     </Card>
   );

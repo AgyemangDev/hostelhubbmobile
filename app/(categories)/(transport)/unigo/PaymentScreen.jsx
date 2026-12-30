@@ -3,6 +3,7 @@
 import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Alert, ScrollView, StyleSheet, View } from "react-native";
 import Text from "../../../../components/ui/typography/BaseText";
+import PayForMeCard from "../../../../components/cards/payments/PayForMeCard";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -231,6 +232,24 @@ const PaymentScreen = () => {
             </View>
             <Text style={[type.caption, { color: colors.textSecondary }]} selectable>Reference {booking.partnerRef}</Text>
           </View>
+        ) : null}
+        {booking ? (
+          <PayForMeCard
+            what="seat"
+            disabled={busy}
+            buildRequest={() => ({ serviceType: "transport", serviceRefId: booking.groupRef })}
+            onPaid={() =>
+              router.replace({
+                pathname: "/(categories)/(transport)/unigo/Ticket",
+                params: { groupRef: booking.groupRef, justPaid: "1" },
+              })
+            }
+          />
+        ) : null}
+        {booking ? (
+          <Text style={[type.caption, { color: colors.textSecondary }]}>
+            Seats are held for about 5 minutes at a time. Send the link to someone who can pay right away; if the hold lapses, it restarts when they pay, as long as the seat is still free.
+          </Text>
         ) : null}
       </ScrollView>
 

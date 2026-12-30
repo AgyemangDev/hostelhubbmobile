@@ -1,5 +1,6 @@
 import React, { useState, useContext } from "react";
 import { Alert, View } from "react-native";
+import AskSomeoneToPayButton from "../../buttons/payments/AskSomeoneToPayButton";
 import { useRouter } from "expo-router";
 import { UserContext } from "../../../context/UserContext";
 import { WalletContext } from "../../../context/WalletContext";
@@ -134,6 +135,28 @@ const DataPurchaseModal = ({ isVisible, onClose, selectedPackage }) => {
       footer={
         <View style={{ gap: space.xs }}>
           <Button title="Confirm Purchase" onPress={handleConfirm} loading={loading} disabled={!selectedPackage} />
+          <AskSomeoneToPayButton
+            disabled={!selectedPackage || loading}
+            buildRequest={() => {
+              if (!/^0\d{9}$/.test(phoneNumber)) {
+                Alert.alert("Phone number", "Enter the 10-digit number the data should go to.");
+                return null;
+              }
+              return {
+                serviceType: "data",
+                payload: {
+                  network: selectedPackage.netprovider,
+                  bundle: parseInt(selectedPackage.data_volume, 10),
+                  phoneNumber,
+                },
+              };
+            }}
+            onPaid={(req) => {
+              Alert.alert("Data paid for", `${req.payerName || "Someone"} paid for your bundle. It's on its way to ${phoneNumber}.`);
+              setPhoneNumber("");
+              onClose();
+            }}
+          />
           <Button title="Cancel" variant="ghost" onPress={onClose} disabled={loading} />
         </View>
       }

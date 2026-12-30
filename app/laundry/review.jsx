@@ -7,6 +7,7 @@ import { Button, Card, KeyboardView, Notice, PriceBar, StepHeader, Text, TextFie
 import { useLaundryOrder } from "../../context/LaundryOrderContext";
 import { UserContext } from "../../context/UserContext";
 import { initiatePayment } from "../../services/paymentService";
+import PayForMeCard from "../../components/cards/payments/PayForMeCard";
 import { usePaymentConfirmation } from "../../hooks/usePaymentConfirmation";
 import { contactErrors, hasErrors } from "../../constants/laundryValidation";
 import { money } from "../../utils/formatMoney";
@@ -30,6 +31,17 @@ export default function LaundryReview() {
     if (!details.phone && userInfo?.phone_number) setDetails({ phone: userInfo.phone_number });
   }, [userInfo?.phone_number]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const orderPayload = () => ({
+    partnerId: partner?.id,
+    items: items.map(({ id, quantity }) => ({ id, quantity })),
+    pickupLocation: details.pickup.trim(),
+    deliveryLocation: (details.sameDelivery ? details.pickup : details.delivery).trim(),
+    contactPhone: details.phone.replace(/\s+/g, ""),
+    pickupDate: details.date,
+    pickupWindow: details.window,
+    notes: details.notes.trim() || undefined,
+  });
+
   const pay = async () => {
     setTried(true);
     if (hasErrors(errors)) return;
@@ -39,16 +51,7 @@ export default function LaundryReview() {
       const { authorization_url, reference } = await initiatePayment({
         user,
         type: "laundry",
-        payload: {
-          partnerId: partner?.id,
-          items: items.map(({ id, quantity }) => ({ id, quantity })),
-          pickupLocation: details.pickup.trim(),
-          deliveryLocation: (details.sameDelivery ? details.pickup : details.delivery).trim(),
-          contactPhone: details.phone.replace(/\s+/g, ""),
-          pickupDate: details.date,
-          pickupWindow: details.window,
-          notes: details.notes.trim() || undefined,
-        },
+        payload: orderPayload(),
       });
       const result = await confirm({ authorization_url, reference });
       if (result === "success") {
@@ -112,6 +115,20 @@ export default function LaundryReview() {
             onEditPickup={() => router.navigate("/laundry/pickup")}
           />
           <Notice tone="success" icon="shield-checkmark-outline">Pickup and delivery are free. You can confirm pickup and delivery yourself in Bookings → Laundry.</Notice>
+          <PayForMeCard
+            what="laundry order"
+            disabled={loading || busy || !count}
+            buildRequest={() => {
+              setTried(true);
+              if (hasErrors(errors)) return null;
+              return { serviceType: "laundry", payload: orderPayload() };
+            }}
+            onPaid={() => {
+              reset();
+              Alert.alert("Order placed", "Your laundry is paid. Follow it in Bookings → Laundry.");
+              router.replace("/(tabs)/(bookings)?tab=laundry");
+            }}
+          />
         </ScrollView>
         <PriceBar
           amount={money(total)}

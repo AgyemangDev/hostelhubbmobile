@@ -27,6 +27,7 @@ const day = (value) => {
 
 import { initiatePayment } from "../../services/paymentService";
 import { usePaymentConfirmation } from "../../hooks/usePaymentConfirmation";
+import PayForMeCard from "../../components/cards/payments/PayForMeCard";
 
 // PriceBar pads the bottom inset itself; padding it here too doubled the gap on iOS.
 const SCREEN_EDGES = ["top", "left", "right"];
@@ -44,6 +45,45 @@ export default function ReviewPay() {
     0
   );
 
+  // Same payload for paying now and for a "pay for me" link.
+  const buildPayload = async () => {
+    // Same payload shape the old processStoragePayment built server-side —
+    // the backend still computes the charge amount from `items` itself.
+    let groupImage = null;
+    if (reservation.groupImage?.uri) {
+      try {
+        const base64 = await FileSystem.readAsStringAsync(
+          reservation.groupImage.uri,
+          { encoding: "base64" }
+        );
+
+        if (base64) {
+          groupImage = {
+            base64,
+            mimeType: reservation.groupImage.mimeType || "image/jpeg",
+            fileName: reservation.groupImage.fileName || "photo.jpg",
+          };
+        }
+      } catch (err) {
+        console.warn("[ReviewPay] Could not read image file:", err.message);
+      }
+    }
+
+    const payload = {
+      // Only ids and quantities: the server prices items from storage_items.
+      items: reservation.items.map(({ id, quantity }) => ({ id, quantity })),
+      pickupInfo: reservation.pickupInfo,
+      deliveryInfo: reservation.deliveryInfo,
+      schoolId: reservation.school.id,
+      groupImage,
+      referrerId:
+        reservation.referral?.status === "confirmed"
+          ? reservation.referral.referrerId
+          : null,
+    };
+    return payload;
+  };
+
   const confirmAndPay = async () => {
     if (!user) {
       Alert.alert("Error", "No logged-in user found.");
@@ -57,40 +97,7 @@ export default function ReviewPay() {
         return;
       }
 
-      // Same payload shape the old processStoragePayment built server-side —
-      // the backend still computes the charge amount from `items` itself.
-      let groupImage = null;
-      if (reservation.groupImage?.uri) {
-        try {
-          const base64 = await FileSystem.readAsStringAsync(
-            reservation.groupImage.uri,
-            { encoding: "base64" }
-          );
-
-          if (base64) {
-            groupImage = {
-              base64,
-              mimeType: reservation.groupImage.mimeType || "image/jpeg",
-              fileName: reservation.groupImage.fileName || "photo.jpg",
-            };
-          }
-        } catch (err) {
-          console.warn("[ReviewPay] Could not read image file:", err.message);
-        }
-      }
-
-      const payload = {
-        // Only ids and quantities: the server prices items from storage_items.
-        items: reservation.items.map(({ id, quantity }) => ({ id, quantity })),
-        pickupInfo: reservation.pickupInfo,
-        deliveryInfo: reservation.deliveryInfo,
-        schoolId: reservation.school.id,
-        groupImage,
-        referrerId:
-          reservation.referral?.status === "confirmed"
-            ? reservation.referral.referrerId
-            : null,
-      };
+      const payload = await buildPayload();
 
       const { authorization_url, reference, amount: chargedAmount } = await initiatePayment({
         user,
@@ -173,6 +180,22 @@ export default function ReviewPay() {
             Paid securely with Paystack: mobile money or card. The final amount is confirmed by HostelHubb at checkout.
           </Text>
         </View>
+
+        <PayForMeCard
+          what="storage booking"
+          disabled={isBusy}
+          buildRequest={async () => {
+            if (!reservation.school?.id) {
+              Alert.alert("School required", "Please select your school first.");
+              return null;
+            }
+            return { serviceType: "storage", payload: await buildPayload() };
+          }}
+          onPaid={async (req) => {
+            await resetReservation();
+            router.replace({ pathname: "SuccessScreen", params: { transactionReference: "", amount: req.amount } });
+          }}
+        />
       </ScrollView>
 
       <PriceBar action={<Button title={isBusy ? "Confirming payment…" : `Pay ${money(totalAmount)}`} loading={isBusy} onPress={confirmAndPay} />} />

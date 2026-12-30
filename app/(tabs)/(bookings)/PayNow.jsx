@@ -4,14 +4,14 @@ import {
   StyleSheet,
   ActivityIndicator,
   ScrollView,
+  Alert,
 } from "react-native";
-import Text from "../../../components/ui/typography/BaseText";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { UserContext } from "../../../context/UserContext";
 import { useBookingsContext } from "../../../context/BookingsContext";
 import { initiatePayment } from "../../../services/paymentService";
 import { usePaymentConfirmation } from "../../../hooks/usePaymentConfirmation";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaView } from "react-native-safe-area-context";
 import API_BASE_URL from "../../../utils/api/api";
 import { PLATFORM_MARKUP_RATE } from "../../../constants/bookingConstants";
 import {
@@ -24,16 +24,16 @@ import BookingDetails from "../../../components/sections/bookings/BookingDetails
 import AmountSection from "../../../components/sections/bookings/AmountSection";
 import ReferralCodeField from "../../../components/forms/referral/ReferralCodeField";
 import { money } from "../../../utils/formatMoney";
-import { Button, Card, KeyboardView } from "../../../components/ui";
+import { Button, Card, KeyboardView, Notice, PriceBar, ScreenHeader } from "../../../components/ui";
+import PayForMeCard from "../../../components/cards/payments/PayForMeCard";
 import TenancyAgreementCard from "../../../components/sections/bookings/TenancyAgreementCard";
 import DeadlineTimer from "../../../components/feedback/bookings/DeadlineTimer";
-import { colors } from "../../../constants/theme";
+import { colors, space } from "../../../constants/theme";
 import { DEMO } from "../../../constants/demo";
 
 /* ─── Main screen ─────────────────────────────────────────────────────────── */
 const PayNow = () => {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const { user, userInfo } = useContext(UserContext);
   const { confirm, busy } = usePaymentConfirmation();
   const { refetch: refetchBookings } = useBookingsContext();
@@ -115,9 +115,13 @@ const PayNow = () => {
 
   if (fetchError) {
     return (
-      <View style={s.centered}>
-        <Text style={s.errorText}>{fetchError}</Text>
-      </View>
+      <SafeAreaView style={s.root} edges={SCREEN_EDGES}>
+        <ScreenHeader title="Complete payment" />
+        <View style={s.centered}>
+          <Notice tone="danger" title="Couldn't load this booking">{fetchError}</Notice>
+          <Button title="Back to bookings" variant="secondary" onPress={() => router.replace("/(tabs)/(bookings)")} style={{ marginTop: space.md }} />
+        </View>
+      </SafeAreaView>
     );
   }
 
@@ -247,158 +251,110 @@ const PayNow = () => {
       }
     } catch (err) {
       console.error("Payment error:", err);
+      Alert.alert("Payment couldn't start", err.message || "Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
+  const goToPaid = async () => {
+    await clearPendingReferral();
+    await refetchBookings().catch(() => {});
+    router.replace("(bookings)/PaymentCompleted");
+  };
+
   const isBusy = loading || busy;
+  const price = Number(payment_option || 0);
+  const isHubclip = bookingData.type === "hubclip";
 
   return (
-    <View style={s.root}>
-      {/* Header */}
-      <View
-        style={[
-          s.headerBg,
-          { paddingTop: insets.top },
-        ]}
-      >
-        <Text style={s.headerTitle}>
-          Complete payment
-        </Text>
-      </View>
-
+    <SafeAreaView style={s.root} edges={SCREEN_EDGES}>
+      <ScreenHeader
+        title="Complete payment"
+        subtitle={accommodationInfo?.accommodation_name || accommodationInfo?.hostel_name || undefined}
+      />
       <KeyboardView>
-      <ScrollView
-        style={s.scroll}
-        contentContainerStyle={[
-          s.scrollContent,
-          {
-            paddingBottom:
-              insets.bottom + 32,
-          },
-        ]}
-        showsVerticalScrollIndicator={false}
-      >
-        {!bookingData.payment_status && bookingData.payment_due_at ? (
-          <DeadlineTimer dueAt={bookingData.payment_due_at} kind="payment" />
-        ) : null}
+        <ScrollView
+          style={s.scroll}
+          contentContainerStyle={s.scrollContent}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+        >
+          {!bookingData.payment_status && bookingData.payment_due_at ? (
+            <DeadlineTimer dueAt={bookingData.payment_due_at} kind="payment" />
+          ) : null}
 
-        <PropertyCard
-          accommodationInfo={accommodationInfo}
-          room_type={room_type}
-        />
+          <PropertyCard accommodationInfo={accommodationInfo} room_type={room_type} />
 
-        <BookingDetails
-          booking_date={booking_date}
-          status={status}
-          accommodationInfo={
-            accommodationInfo
-          }
-        />
+          <AmountSection price={price} amount={amount} />
 
-        <AmountSection amount={amount} />
+          <BookingDetails booking_date={booking_date} status={status} accommodationInfo={accommodationInfo} />
 
-        <Card>
-        <ReferralCodeField
-          label="Referral code (optional)"
-          placeholder="Enter referral code"
-          matchedBody="They'll earn a reward when you pay. It doesn't change your price."
-          code={referralCode}
-          onChangeCode={(text) => {
-            setReferralCode(text);
-            setReferralMatch(null);
-            setReferralError(null);
-          }}
-          checking={referralChecking}
-          match={referralMatch}
-          error={referralError}
-          onCheck={checkReferralCode}
-          onClear={clearReferral}
-        />
-        </Card>
+          {!isHubclip ? (
+            <TenancyAgreementCard bookingId={bookingId} onChange={setAgreementOk} />
+          ) : null}
 
-        {bookingData?.type !== "hubclip" ? (
-          <TenancyAgreementCard bookingId={bookingId} onChange={setAgreementOk} />
-        ) : null}
+          <Card>
+            <ReferralCodeField
+              label="Referral code (optional)"
+              placeholder="Enter referral code"
+              matchedBody="They'll earn a reward when you pay. It doesn't change your price."
+              code={referralCode}
+              onChangeCode={(text) => {
+                setReferralCode(text);
+                setReferralMatch(null);
+                setReferralError(null);
+              }}
+              checking={referralChecking}
+              match={referralMatch}
+              error={referralError}
+              onCheck={checkReferralCode}
+              onClear={clearReferral}
+            />
+          </Card>
 
-        {isBusy ? (
-          <ActivityIndicator
-            size="large"
-            color={colors.brand}
-            style={{
-              marginVertical: 20,
-            }}
+          <PayForMeCard
+            what="room"
+            disabled={!agreementOk || isBusy}
+            buildRequest={() => ({
+              serviceType: isHubclip ? "hubclip" : "accommodation",
+              serviceRefId: bookingId,
+              payload: { referrerId: referralMatch?.id || null },
+            })}
+            onPaid={goToPaid}
           />
-        ) : (
+
+          <Notice tone="success" icon="shield-checkmark-outline" title="Pay only through HostelHubb">
+            Never send money to a manager's, agent's or student's personal number. Paying here gives you a receipt and HostelHubb's support if anything goes wrong.
+          </Notice>
+        </ScrollView>
+      </KeyboardView>
+
+      <PriceBar
+        amount={money(amount)}
+        caption={agreementOk ? "Mobile money or card" : "Sign the agreement first"}
+        action={
           <Button
-            title={agreementOk ? `Pay ${money(amount)}` : "Sign the agreement to pay"}
+            title={busy ? "Confirming…" : "Pay now"}
             icon="lock-closed"
-            disabled={!agreementOk}
+            loading={isBusy}
+            disabled={!agreementOk || isBusy}
             onPress={doPayment}
           />
-        )}
-      </ScrollView>
-      </KeyboardView>
-    </View>
+        }
+      />
+    </SafeAreaView>
   );
 };
 
 export default PayNow;
 
+// PriceBar pads the bottom inset itself.
+const SCREEN_EDGES = ["top", "left", "right"];
+
 const s = StyleSheet.create({
-  root: {
-    flex: 1,
-    backgroundColor: colors.fill,
-  },
-
-  centered: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: colors.fill,
-    padding: 24,
-  },
-
-  errorText: {
-    fontSize: 14,
-    color: colors.danger,
-    textAlign: "center",
-  },
-
-  headerBg: {
-    backgroundColor: colors.brand,
-    paddingBottom: 18,
-    paddingHorizontal: 20,
-    alignItems: "center",
-  },
-
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    color: colors.textInverse,
-    marginTop: 12,
-  },
-
-  scroll: {
-    flex: 1,
-  },
-
-  scrollContent: {
-    padding: 16,
-  },
-
-  payBtn: {
-    backgroundColor: colors.brand,
-    borderRadius: 12,
-    paddingVertical: 15,
-    alignItems: "center",
-    marginBottom: 8,
-  },
-
-  payBtnText: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: colors.textInverse,
-  },
+  root: { flex: 1, backgroundColor: colors.fill },
+  centered: { flex: 1, justifyContent: "center", padding: space.xl },
+  scroll: { flex: 1 },
+  scrollContent: { padding: space.md, gap: space.md, paddingBottom: space.xl },
 });
