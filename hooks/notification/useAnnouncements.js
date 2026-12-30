@@ -63,6 +63,7 @@ const fromServer = (n) => ({
   message: n.body,
   icon: (CATEGORY[n.category] || CATEGORY.general).icon,
   tone: (CATEGORY[n.category] || CATEGORY.general).tone,
+  category: n.category || "general",
   time: timeAgo(n.created_at),
   read: Boolean(n.read_at),
   action: actionFor(n.data?.url),

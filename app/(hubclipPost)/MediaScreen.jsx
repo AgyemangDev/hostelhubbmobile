@@ -1,14 +1,14 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
 import { Alert, Image, ScrollView, StyleSheet, View } from "react-native";
-import Text from "../../../components/ui/typography/BaseText";
+import Text from "../../components/ui/typography/BaseText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as ImagePicker from "expo-image-picker";
 import { Video } from "expo-av";
 import { useIsFocused } from "@react-navigation/native";
 import { useRouter } from "expo-router";
-import { AddHubclippsContext } from "../../../context/AddHubclippsContext";
-import { Button, Notice, PickerTile, PriceBar, Section, StatusPill, StepHeader } from "../../../components/ui";
-import { colors, radius, space, type } from "../../../constants/theme";
+import { AddHubclippsContext } from "../../context/AddHubclippsContext";
+import { Button, Notice, PickerTile, PriceBar, Section, StatusPill, StepHeader } from "../../components/ui";
+import { colors, radius, space, type } from "../../constants/theme";
 
 const MAX_VIDEO_MS = 90000; // 1 min 30 s
 

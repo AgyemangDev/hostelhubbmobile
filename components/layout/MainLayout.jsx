@@ -69,6 +69,7 @@ export default function MainLayout() {
         <Stack.Screen name="(categories)" />
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="(StorageForm)" />
+        <Stack.Screen name="(hubclipPost)" />
         <Stack.Screen name="Shortlist" />
         <Stack.Screen name="NotificationScreen" />
         <Stack.Screen name="allPhotos" options={{ presentation: "fullScreenModal", animation: "fade" }} />

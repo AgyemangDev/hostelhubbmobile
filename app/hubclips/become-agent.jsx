@@ -3,8 +3,8 @@ import { ImageBackground, ScrollView, Share, StyleSheet, View } from "react-nati
 import { LinearGradient } from "expo-linear-gradient";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
-import { Button, FeatureCard, Notice, PriceBar, ScreenHeader, Section, Text, Timeline } from "../../components/ui";
-import { AGENT_PERKS, AGENT_RULES, AGENT_SHARE_MESSAGE, AGENT_STEPS } from "../../constants/agentProgram";
+import { Button, FeatureCard, Notice, PriceBar, ScreenHeader, Section, TermsLink, Text, Timeline } from "../../components/ui";
+import { AGENT_EARNING, AGENT_PERKS, AGENT_RULES, AGENT_SHARE_MESSAGE, AGENT_STEPS, HUBCLIP_TERMS_URL } from "../../constants/agentProgram";
 import { colors, radius, space } from "../../constants/theme";
 
 /** What a campus agent does, and the way in. */
@@ -30,6 +30,11 @@ export default function BecomeAgent() {
 
         <Section title="How it works">
           <Timeline variant="guide" steps={AGENT_STEPS} />
+        </Section>
+
+        <Section title="How agents earn">
+          <Notice tone="info" icon="wallet-outline">{AGENT_EARNING}</Notice>
+          <TermsLink link={HUBCLIP_TERMS_URL} text="Fees and payouts are in the Hubclips terms" />
         </Section>
 
         <Section title="The rules">

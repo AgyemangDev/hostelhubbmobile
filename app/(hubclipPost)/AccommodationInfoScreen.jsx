@@ -1,19 +1,19 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Alert, ScrollView, StyleSheet, View } from "react-native";
-import Text from "../../../components/ui/typography/BaseText";
+import Text from "../../components/ui/typography/BaseText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
-import { AddHubclippsContext } from "../../../context/AddHubclippsContext";
-import { ValidateHubclippsInfo } from "../../../utils/ValidationUtils/hubbclipsValidation";
-import { institutions, roomTypes, amenitiesOptions, buildingTypes } from "../../../assets/data/data";
-import { Button, Chip, PriceBar, SelectField, StepHeader, TextField, KeyboardView } from "../../../components/ui";
-import ClipPriceCard from "../../../components/cards/hubclipps/ClipPriceCard";
-import SavedPlaceList from "../../../components/lists/hubclipps/SavedPlaceList";
-import market from "../../../services/hubclipsMarket";
-import { minAgentProfit } from "../../../constants/hubclipPricing";
-import { money } from "../../../utils/formatMoney";
-import { colors, space, type } from "../../../constants/theme";
+import { AddHubclippsContext } from "../../context/AddHubclippsContext";
+import { ValidateHubclippsInfo } from "../../utils/ValidationUtils/hubbclipsValidation";
+import { institutions, roomTypes, amenitiesOptions, buildingTypes } from "../../assets/data/data";
+import { Button, Chip, PriceBar, SelectField, StepHeader, TextField, KeyboardView } from "../../components/ui";
+import ClipPriceCard from "../../components/cards/hubclipps/ClipPriceCard";
+import SavedPlaceList from "../../components/lists/hubclipps/SavedPlaceList";
+import market from "../../services/hubclipsMarket";
+import { minAgentProfit } from "../../constants/hubclipPricing";
+import { money } from "../../utils/formatMoney";
+import { colors, space, type } from "../../constants/theme";
 
 // Hostels this person saved before, kept on the phone so they show instantly.
 const MY_PLACES_KEY = "hubclips.myPlaces";
@@ -185,7 +185,7 @@ export default function AccommodationInfoScreen() {
             onChangeText={(v) => set("agent_profit", v.replace(/[^0-9]/g, ""))}
             keyboardType="number-pad"
             placeholder={price ? `At least ${minProfit}` : "0"}
-            hint={price && profit < minProfit ? `At least ${money(minProfit, { decimals: 0 })} so it covers HostelHubb's 2.5% share.` : undefined}
+            hint={price && profit < minProfit ? `At least ${money(minProfit, { decimals: 0 })} for this room.` : undefined}
           />
         ) : null}
         {price ? <ClipPriceCard kind={isAgent ? "agent" : "student"} hostelPrice={price} agentProfit={profit} /> : null}

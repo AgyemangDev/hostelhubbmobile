@@ -65,7 +65,7 @@ export default function Messages() {
             error ? (
               <EmptyState illustration="error" title="Couldn't load your messages" body={error} action={<Button title="Try again" onPress={load} />} />
             ) : (
-              <EmptyState icon="chatbubbles-outline" title="No messages yet" body="Tap Message on any Hubclip to ask the poster about the room." action={<Button title="Watch Hubclips" variant="secondary" onPress={() => router.push("/(tabs)/(Hubclipps)")} />} />
+              <EmptyState icon="chatbubbles-outline" title="No messages yet" body="Tap Message on any Hubclip to ask the poster about the room." action={<Button title="Watch Hubclips" variant="secondary" onPress={() => router.dismissTo("/(tabs)/(Hubclipps)")} />} />
             )
           }
         />

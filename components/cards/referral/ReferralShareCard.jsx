@@ -1,14 +1,15 @@
 // components/cards/referral/ReferralShareCard.jsx
 //
-// The profile's "invite friends" card: the student's code on a ticket-style
-// stub with Copy and Share side by side (Share opens the system sheet, which
-// includes WhatsApp and Messages), and what it earns.
+// The profile's "invite and earn" card: one line on what the code does, the
+// code itself (tap to copy) and Share. "How it works" opens the referral screen.
 import React, { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Pressable, StyleSheet, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
+import { LinearGradient } from "expo-linear-gradient";
 import { Icon, PressableScale, Text } from "../../ui";
 import { shareReferral } from "../../../utils/referralShare";
-import { colors, radius, space } from "../../../constants/theme";
+import { REFERRAL_PITCH } from "../../../constants/referralProgram";
+import { colors, palette, radius, space } from "../../../constants/theme";
 
 export default function ReferralShareCard({ code, onLearnMore }) {
   const hasCode = Boolean(code && code !== "—");
@@ -27,87 +28,83 @@ export default function ReferralShareCard({ code, onLearnMore }) {
   };
 
   return (
-    <View style={styles.card}>
+    <LinearGradient colors={[palette.green50, "#FFFFFF"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.card}>
       <View style={styles.head}>
-        <View style={{ flex: 1, gap: 4 }}>
-          <Text variant="caption" style={styles.eyebrow}>INVITE FRIENDS · EARN</Text>
-          <Text style={styles.title}>Earn 5% every time a friend pays with your code</Text>
-        </View>
         <View style={styles.badge}>
-          <Icon name="gift-outline" size={22} color={colors.brand} />
+          <Icon name="gift-outline" size={20} color={colors.brand} />
+        </View>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text variant="bodyStrong">Invite friends, earn rewards</Text>
+          <Text variant="caption" tone="secondary">{REFERRAL_PITCH}</Text>
         </View>
       </View>
 
-      <View style={styles.stub}>
-        <Text variant="caption" style={styles.stubLabel}>YOUR CODE</Text>
-        <Text
-          selectable
-          style={styles.code}
-          accessibilityLabel={hasCode ? `Your referral code, ${code.split("").join(" ")}` : "Referral code not ready yet"}
-        >
-          {hasCode ? code : "—"}
-        </Text>
-        {hasCode ? (
-          <View style={styles.buttons}>
+      {hasCode ? (
+        <View style={styles.row}>
+          <View style={{ flex: 1 }}>
             <PressableScale
               onPress={copy}
               accessibilityRole="button"
-              accessibilityLabel={copied ? "Code copied" : "Copy code"}
-              style={[styles.pill, copied && styles.pillDone]}
+              accessibilityLabel={copied ? "Code copied" : `Copy your code, ${code.split("").join(" ")}`}
+              style={styles.code}
             >
-              <Icon name={copied ? "checkmark" : "copy-outline"} size={16} color={copied ? colors.textInverse : colors.brand} />
-              <Text variant="caption" style={[styles.pillText, copied && { color: colors.textInverse }]}>
-                {copied ? "Copied" : "Copy code"}
-              </Text>
-            </PressableScale>
-            <PressableScale onPress={() => shareReferral(code)} accessibilityRole="button" accessibilityLabel="Share your code" style={styles.pill}>
-              <Icon name="share-social-outline" size={16} color={colors.brand} />
-              <Text variant="caption" style={styles.pillText}>Share</Text>
+              <Text variant="label" tone="secondary" style={styles.codeLabel}>CODE</Text>
+              <Text selectable style={styles.codeText}>{code}</Text>
+              <Icon name={copied ? "checkmark" : "copy-outline"} size={16} tone="brand" />
             </PressableScale>
           </View>
-        ) : null}
-      </View>
+          <PressableScale onPress={() => shareReferral(code)} accessibilityRole="button" accessibilityLabel="Share your code" style={styles.share}>
+            <Icon name="share-social-outline" size={16} color={colors.onBrand} />
+            <Text variant="label" style={{ color: colors.onBrand }}>Share</Text>
+          </PressableScale>
+        </View>
+      ) : (
+        <Text variant="caption" tone="secondary">Your code will appear here shortly.</Text>
+      )}
 
       {onLearnMore ? (
         <Pressable onPress={onLearnMore} accessibilityRole="link" hitSlop={8} style={styles.learn}>
-          <Text variant="caption" style={styles.learnText}>How referrals work</Text>
-          <Icon name="chevron-forward" size={14} color="rgba(255,255,255,0.85)" />
+          <Text variant="label" tone="brand">How it works</Text>
+          <Icon name="chevron-forward" size={14} tone="brand" />
         </Pressable>
       ) : null}
-    </View>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.brand, borderRadius: radius.xl, padding: space.lg, gap: space.md },
-  head: { flexDirection: "row", alignItems: "flex-start", gap: space.md },
-  eyebrow: { color: "rgba(255,255,255,0.7)", fontWeight: "800", letterSpacing: 1.1 },
-  title: { color: colors.textInverse, fontSize: 18, lineHeight: 23, fontWeight: "800" },
-  badge: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" },
-  stub: {
+  card: {
+    borderRadius: radius.xl,
+    padding: space.md,
+    gap: space.sm,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: palette.green100,
+  },
+  head: { flexDirection: "row", alignItems: "center", gap: space.sm },
+  badge: { width: 42, height: 42, borderRadius: 14, backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" },
+  row: { flexDirection: "row", gap: space.xs },
+  code: {
+    flexDirection: "row",
     alignItems: "center",
-    gap: 2,
-    paddingVertical: space.md,
-    borderRadius: radius.lg,
+    gap: space.xs,
+    minHeight: 44,
+    paddingHorizontal: space.sm,
+    borderRadius: radius.md,
     borderWidth: 1.5,
     borderStyle: "dashed",
-    borderColor: "rgba(255,255,255,0.45)",
-    backgroundColor: "rgba(255,255,255,0.08)",
+    borderColor: palette.green100,
+    backgroundColor: colors.surface,
   },
-  stubLabel: { color: "rgba(255,255,255,0.65)", fontWeight: "700", letterSpacing: 1.2, fontSize: 11 },
-  code: { color: colors.textInverse, fontSize: 28, lineHeight: 34, fontWeight: "800", letterSpacing: 5 },
-  buttons: { flexDirection: "row", gap: space.sm, marginTop: space.xs },
-  pill: {
+  codeLabel: { fontSize: 10, letterSpacing: 1 },
+  codeText: { flex: 1, fontSize: 17, lineHeight: 22, fontWeight: "800", letterSpacing: 2.5, color: colors.text },
+  share: {
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
+    minHeight: 44,
     paddingHorizontal: space.md,
-    minHeight: 36,
-    borderRadius: radius.pill,
-    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+    backgroundColor: colors.brand,
   },
-  pillDone: { backgroundColor: "rgba(255,255,255,0.22)" },
-  pillText: { color: colors.brand, fontWeight: "800" },
-  learn: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 2 },
-  learnText: { color: "rgba(255,255,255,0.85)", fontWeight: "700" },
+  learn: { flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: 2 },
 });

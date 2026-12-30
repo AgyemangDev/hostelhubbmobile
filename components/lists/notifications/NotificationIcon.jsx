@@ -1,7 +1,7 @@
 import React from "react";
 import { StyleSheet, View } from "react-native";
 import { Icon } from "../../ui";
-import { colors, radius } from "../../../constants/theme";
+import { colors } from "../../../constants/theme";
 
 const tones = {
   info: { bg: colors.fill, fg: colors.text },
@@ -27,11 +27,11 @@ export default function NotificationIcon({ icon, tone, type, status }) {
   const t = tones[booking?.tone || tone] || tones.info;
   return (
     <View style={[styles.tile, { backgroundColor: t.bg }]}>
-      <Icon name={booking?.icon || icon || "notifications-outline"} size={20} color={t.fg} />
+      <Icon name={booking?.icon || icon || "notifications-outline"} size={22} color={t.fg} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  tile: { width: 40, height: 40, borderRadius: radius.md, alignItems: "center", justifyContent: "center" },
+  tile: { width: 46, height: 46, borderRadius: 15, alignItems: "center", justifyContent: "center" },
 });

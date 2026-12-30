@@ -1,17 +1,17 @@
 import React, { useContext, useRef, useState } from "react";
 import { ActivityIndicator, Alert, Keyboard, ScrollView, StyleSheet, View } from "react-native";
-import Text from "../../../components/ui/typography/BaseText";
-import TextInput from "../../../components/ui/typography/BaseTextInput";
+import Text from "../../components/ui/typography/BaseText";
+import TextInput from "../../components/ui/typography/BaseTextInput";
 import { SafeAreaView } from "react-native-safe-area-context";
 import MapView from "react-native-maps";
 import * as Location from "expo-location";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { AddHubclippsContext } from "../../../context/AddHubclippsContext";
-import { validateManager } from "../../../utils/ValidationUtils/hubbclipsValidation";
-import { Button, Chip, Notice, PressableScale, PriceBar, StepHeader, TextField, KeyboardView } from "../../../components/ui";
-import PayoutFields from "../../../components/forms/hubclipps/PayoutFields";
-import { colors, elevation, radius, space, type } from "../../../constants/theme";
+import { AddHubclippsContext } from "../../context/AddHubclippsContext";
+import { validateManager } from "../../utils/ValidationUtils/hubbclipsValidation";
+import { Button, Chip, Notice, PressableScale, PriceBar, StepHeader, TextField, KeyboardView } from "../../components/ui";
+import PayoutFields from "../../components/forms/hubclipps/PayoutFields";
+import { colors, elevation, radius, space, type } from "../../constants/theme";
 
 // Map opens on KNUST until the poster shares their location or moves the map.
 const DEFAULT_REGION = { latitude: 6.6745, longitude: -1.5716, latitudeDelta: 0.012, longitudeDelta: 0.012 };

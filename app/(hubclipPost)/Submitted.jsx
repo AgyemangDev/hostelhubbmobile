@@ -1,12 +1,12 @@
 import React, { useEffect, useRef } from "react";
 import { Animated, Easing, ScrollView, StyleSheet, View } from "react-native";
-import Text from "../../../components/ui/typography/BaseText";
+import Text from "../../components/ui/typography/BaseText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { Button, FadeIn, Notice, PriceBar, Timeline } from "../../../components/ui";
-import useReducedMotion from "../../../hooks/useReducedMotion";
-import { colors, space, type } from "../../../constants/theme";
+import { Button, FadeIn, Notice, PriceBar, Timeline } from "../../components/ui";
+import useReducedMotion from "../../hooks/useReducedMotion";
+import { colors, space, type } from "../../constants/theme";
 
 // PriceBar pads the bottom inset itself; padding it here too doubled the gap on iOS.
 const SCREEN_EDGES = ["top", "left", "right"];
@@ -52,7 +52,7 @@ export default function Submitted() {
       <PriceBar>
         <View style={{ flex: 1, flexDirection: "row", gap: space.sm }}>
           <Button title="Post another" variant="secondary" style={{ flex: 1 }} onPress={() => router.replace("/IntroductionScreen")} />
-          <Button title="Back to Hubclips" style={{ flex: 1.3 }} onPress={() => router.replace("/(tabs)/(Hubclipps)")} />
+          <Button title="Back to Hubclips" style={{ flex: 1.3 }} onPress={() => router.dismissTo("/(tabs)/(Hubclipps)")} />
         </View>
       </PriceBar>
     </SafeAreaView>

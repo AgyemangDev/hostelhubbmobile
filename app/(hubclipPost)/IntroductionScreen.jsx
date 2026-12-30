@@ -1,14 +1,15 @@
 import React, { useContext, useState } from "react";
 import { Alert, Linking, ScrollView, StyleSheet, View } from "react-native";
-import Text from "../../../components/ui/typography/BaseText";
+import Text from "../../components/ui/typography/BaseText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { Button, CheckboxRow, Eyebrow, FadeIn, IconButton, PriceBar } from "../../../components/ui";
-import { colors, radius, space, type } from "../../../constants/theme";
-import PosterKindCard from "../../../components/cards/hubclipps/PosterKindCard";
-import { AddHubclippsContext } from "../../../context/AddHubclippsContext";
-import market from "../../../services/hubclipsMarket";
+import { Button, CheckboxRow, Eyebrow, FadeIn, IconButton, PriceBar } from "../../components/ui";
+import { colors, radius, space, type } from "../../constants/theme";
+import { HUBCLIP_TERMS_URL } from "../../constants/agentProgram";
+import PosterKindCard from "../../components/cards/hubclipps/PosterKindCard";
+import { AddHubclippsContext } from "../../context/AddHubclippsContext";
+import market from "../../services/hubclipsMarket";
 
 const KINDS = [
   {
@@ -25,7 +26,7 @@ const KINDS = [
   },
 ];
 
-const TERMS_URL = "https://hostelhubb.com/terms/hubclipps";
+const TERMS_URL = HUBCLIP_TERMS_URL;
 
 const REASONS = [
   { icon: "people-outline", title: "Seen by verified students", body: "Shown to students at your school who are looking right now." },

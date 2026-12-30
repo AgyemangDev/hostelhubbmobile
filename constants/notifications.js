@@ -37,7 +37,7 @@ export const ANNOUNCEMENTS = [
     icon: "cash-outline",
     title: "Earn with every referral",
     message:
-      "Share your referral code from your profile. When friends book storage, transport or a hostel through HostelHubb, you earn a share of the booking. They never pay extra.",
+      "Earn each time your code is used to pay on HostelHubb: for a hostel booking, a Hubclip room or storage. Your friends never pay extra.",
     action: { label: "See my referral code", icon: "people-outline", route: "/referralInfo" },
     time: "Today",
   },

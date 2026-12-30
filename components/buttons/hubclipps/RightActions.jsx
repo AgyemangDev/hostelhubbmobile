@@ -9,7 +9,7 @@ import { shareUrl } from "../../../utils/links";
 import { clipShare } from "../../../utils/shareText";
 import { colors } from "../../../constants/theme";
 
-/** The column on the right of a clip: poster, Save, Message, views and Share. */
+/** The column on the right of a clip: poster, Save, views, Share and Message. */
 export default function RightActions({ frontImage, views, clipId, clip }) {
   const { isClipFavorite, toggleClipFavorite } = useFavorites();
   const saved = clipId ? isClipFavorite(clipId) : false;
@@ -68,6 +68,10 @@ export default function RightActions({ frontImage, views, clipId, clip }) {
           onPress={() => toggleClipFavorite(clipId)}
         />
       ) : null}
+      <LabeledIconButton variant="onVideo" icon="eye-outline" size={26} label={String(views ?? "")} />
+      {clipId ? (
+        <LabeledIconButton variant="onVideo" icon="paper-plane-outline" size={26} label="Share" accessibilityLabel="Share this clip" onPress={handleShare} />
+      ) : null}
       {clipId && posterId && !isMine ? (
         <LabeledIconButton
           variant="onVideo"
@@ -77,10 +81,6 @@ export default function RightActions({ frontImage, views, clipId, clip }) {
           accessibilityLabel="Message the poster about this room"
           onPress={handleMessage}
         />
-      ) : null}
-      <LabeledIconButton variant="onVideo" icon="eye-outline" size={26} label={String(views ?? "")} />
-      {clipId ? (
-        <LabeledIconButton variant="onVideo" icon="paper-plane-outline" size={26} label="Share" accessibilityLabel="Share this clip" onPress={handleShare} />
       ) : null}
     </View>
   );

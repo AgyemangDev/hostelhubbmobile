@@ -51,7 +51,7 @@ export default function SavedClipsList() {
           icon="videocam-outline"
           title="No saved clips yet"
           body="Tap the heart on a Hubclip to keep the room tour here."
-          action={<Button title="Watch Hubclips" onPress={() => router.push("/(tabs)/(Hubclipps)")} />}
+          action={<Button title="Watch Hubclips" onPress={() => router.dismissTo("/(tabs)/(Hubclipps)")} />}
         />
       </View>
     );

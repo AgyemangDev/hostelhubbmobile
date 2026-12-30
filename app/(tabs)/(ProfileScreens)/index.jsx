@@ -1,23 +1,19 @@
 import React, { useContext } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useNavigation, useRouter } from "expo-router";
+import { useNavigation } from "expo-router";
 import * as Updates from "expo-updates";
 import { UserContext } from "../../../context/UserContext";
-import { WalletContext } from "../../../context/WalletContext";
 import LogoutButton from "../../../components/buttons/profile/LogoutButton";
 import DeleteAccountButton from "../../../components/buttons/profile/DeleteAccountButton";
 import ProfileLinkItem from "../../../components/lists/profile/ProfileLinkItem";
 import ReferralShareCard from "../../../components/cards/referral/ReferralShareCard";
 import ProfileHero from "../../../components/headers/profile/ProfileHero";
 import QuickActions from "../../../components/cards/profile/QuickActions";
-import GlassPromoCard from "../../../components/cards/home/GlassPromoCard";
-import { HOME_PROMOS } from "../../../constants/homePromos";
 import NoAccountPrompt from "../../../components/feedback/auth/NoAccountPrompt";
-import { Button, Card, Icon, Text } from "../../../components/ui";
-import { money } from "../../../utils/formatMoney";
+import { Card, Text } from "../../../components/ui";
 import { versionLabel } from "../../../utils/appStore";
-import { colors, radius, space } from "../../../constants/theme";
+import { colors, space } from "../../../constants/theme";
 
 const QUICK_ACTIONS = [
   { icon: "chatbubbles-outline", label: "Messages", href: "/messages" },
@@ -29,12 +25,16 @@ const QUICK_ACTIONS = [
 const ACCOUNT_LINKS = [
   { icon: "person-circle-outline", label: "Personal info", route: "personalInfo" },
   { icon: "cash-outline", label: "Transactions & rewards", route: "transactions" },
-  { icon: "briefcase-outline", label: "Agent profile", href: "/hubclips/agent-profile" },
+];
+
+const EARN_LINKS = [
+  { icon: "gift-outline", label: "Referral program", route: "referralInfo" },
+  { icon: "videocam-outline", label: "Become a campus agent", href: "/hubclips/become-agent" },
+  { icon: "briefcase-outline", label: "My agent profile", href: "/hubclips/agent-profile" },
 ];
 
 const LEARN_LINKS = [
-  { icon: "people-outline", label: "Our referral program", route: "referralInfo" },
-  { icon: "briefcase-outline", label: "How HostelHubb works", route: "howHostelHubbWorks" },
+  { icon: "book-outline", label: "How HostelHubb works", route: "howHostelHubbWorks" },
   { icon: "help-circle-outline", label: "About us", link: "https://hostelhubb.com" },
 ];
 
@@ -53,9 +53,7 @@ function LinkGroup({ title, items, onNavigate }) {
 
 const Profile = () => {
   const { userInfo } = useContext(UserContext);
-  const { balance } = useContext(WalletContext) || {};
   const navigation = useNavigation();
-  const router = useRouter();
 
   if (!userInfo) {
     return (
@@ -85,25 +83,11 @@ const Profile = () => {
 
         <QuickActions items={QUICK_ACTIONS} />
 
-        {/* Invite friends */}
         <ReferralShareCard code={userInfo.referral_code} onLearnMore={() => navigation.navigate("referralInfo")} />
 
-        {/* Earnings */}
-        <Card style={styles.wallet}>
-          <View style={styles.walletIcon}>
-            <Icon name="wallet-outline" size={20} tone="brand" />
-          </View>
-          <View style={{ flex: 1, gap: 2 }}>
-            <Text variant="caption" tone="secondary">Referral earnings</Text>
-            <Text style={styles.walletAmount}>{money(Number(balance) || 0)}</Text>
-          </View>
-          <Button title="Withdraw" variant="secondary" size="sm" onPress={() => router.push("/wallet")} />
-        </Card>
-
-        <GlassPromoCard promo={HOME_PROMOS.agent} style={styles.promo} />
-
         <LinkGroup title="ACCOUNT" items={ACCOUNT_LINKS} onNavigate={navigation.navigate} />
-        <LinkGroup title="LEARN MORE" items={LEARN_LINKS} onNavigate={navigation.navigate} />
+        <LinkGroup title="EARN WITH HOSTELHUBB" items={EARN_LINKS} onNavigate={navigation.navigate} />
+        <LinkGroup title="HELP" items={LEARN_LINKS} onNavigate={navigation.navigate} />
 
         <View style={styles.footer}>
           <View style={styles.footerButtons}>
@@ -127,10 +111,6 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { paddingHorizontal: space.lg, paddingTop: space.xs, paddingBottom: space.xxxl, gap: space.lg },
   screenTitle: { fontSize: 28, lineHeight: 34, fontWeight: "800", letterSpacing: -0.3, color: colors.text },
-  promo: { marginHorizontal: 0 },
-  wallet: { flexDirection: "row", alignItems: "center", gap: space.md },
-  walletIcon: { width: 40, height: 40, borderRadius: radius.md, backgroundColor: colors.brandSoft, alignItems: "center", justifyContent: "center" },
-  walletAmount: { fontSize: 20, lineHeight: 26, fontWeight: "800", color: colors.text },
   groupTitle: { fontWeight: "700", letterSpacing: 1, paddingHorizontal: 2 },
   group: { paddingVertical: 0 },
   footer: { gap: space.sm, paddingTop: space.sm },

@@ -7,6 +7,7 @@ import { AccommodationProvider } from "../context/AccommodationContext";
 import { BookingsProvider } from "../context/BookingsContext";
 import { ReviewsProvider } from "../context/ReviewsContext";
 import { FavoritesProvider } from "../context/FavoritesContext";
+import { HubclippsProvider } from "../context/AddHubclippsContext";
 import DesignSystemProvider from "../components/ui/provider/DesignSystemProvider";
 
 
@@ -32,9 +33,10 @@ export const setupProviders = () => {
             <BookingsProvider>
               <ReviewsProvider>
                 <FavoritesProvider>
-
-                  {children}
-
+                  {/* Hubclips feed and the posting steps (app/(hubclipPost)) share one draft. */}
+                  <HubclippsProvider>
+                    {children}
+                  </HubclippsProvider>
                 </FavoritesProvider>
               </ReviewsProvider>
             </BookingsProvider>

@@ -1,13 +1,13 @@
 import React, { useContext, useState } from "react";
 import { Alert, ScrollView, StyleSheet, View } from "react-native";
-import Text from "../../../components/ui/typography/BaseText";
+import Text from "../../components/ui/typography/BaseText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
-import { AddHubclippsContext } from "../../../context/AddHubclippsContext";
-import PreviewHubClip from "../../../components/media/hubclipps/PreviewHubClip";
-import ClipPriceCard from "../../../components/cards/hubclipps/ClipPriceCard";
-import { Button, ListRow, PriceBar, StepHeader } from "../../../components/ui";
-import { colors, space, type } from "../../../constants/theme";
+import { AddHubclippsContext } from "../../context/AddHubclippsContext";
+import PreviewHubClip from "../../components/media/hubclipps/PreviewHubClip";
+import ClipPriceCard from "../../components/cards/hubclipps/ClipPriceCard";
+import { Button, ListRow, PriceBar, StepHeader } from "../../components/ui";
+import { colors, space, type } from "../../constants/theme";
 
 // PriceBar pads the bottom inset itself; padding it here too doubled the gap on iOS.
 const SCREEN_EDGES = ["top", "left", "right"];

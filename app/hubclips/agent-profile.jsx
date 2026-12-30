@@ -7,6 +7,7 @@ import { UserContext } from "../../context/UserContext";
 import { institutions } from "../../assets/data/data";
 import market from "../../services/hubclipsMarket";
 import { colors, space } from "../../constants/theme";
+import { AGENT_EARNING } from "../../constants/agentProgram";
 
 /** An agent's profile: what students see, plus a private phone for HostelHubb. */
 export default function AgentProfile() {
@@ -59,9 +60,7 @@ export default function AgentProfile() {
           ) : (
             <>
               {isNew ? (
-                <Notice tone="info" title="How agents earn">
-                  Post rooms you can show students and add your profit to the hostel's price. HostelHubb keeps 2.5% of the listed price from your profit, and pays the rest into your wallet after the student moves in.
-                </Notice>
+                <Notice tone="info" title="How agents earn">{AGENT_EARNING}</Notice>
               ) : null}
               <TextField label="Name students see" value={form.display_name} onChangeText={(v) => set("display_name", v)} autoCapitalize="words" placeholder="e.g. Kofi Rooms KNUST" />
               <TextField label="About you (optional)" value={form.bio} onChangeText={(v) => set("bio", v)} multiline maxLength={400} placeholder="Areas you cover, how long you've helped students find rooms" />
