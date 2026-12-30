@@ -26,12 +26,14 @@ const variants = {
   sunken: { mode: "contained", style: { backgroundColor: colors.fill } },
   // Brand-tinted panel for confirmations and rewards.
   brand: { mode: "contained", style: { backgroundColor: colors.brandSoft } },
+  // An option the user has picked: outlined in ink.
+  selected: { mode: "outlined", style: { backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.text } },
 };
 
 /**
  * Container card. Built on Paper's Card. Pass onPress to make the whole card tappable.
  *
- * variant: outlined (default) | raised | sunken | brand
+ * variant: outlined (default) | raised | sunken | brand | selected
  * padded:  false to let images run to the edges
  */
 export default function Card({ children, variant = "outlined", raised, padded = true, onPress, style, contentStyle, accessibilityLabel, testID }) {

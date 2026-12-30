@@ -3,7 +3,7 @@ import { View, StyleSheet, ActivityIndicator, ScrollView, RefreshControl } from 
 import Text from "../../../components/ui/typography/BaseText";
 import PaidBookingList from "../../../components/lists/bookings/PaidBookingList";
 import { useBookingsContext } from "../../../context/BookingsContext";
-import { PLATFORM_MARKUP_RATE } from "../../../constants/bookingConstants";
+import { bookingTotal } from "../../../constants/bookingConstants";
 import { EmptyState } from "../../../components/ui";
 import { colors } from "../../../constants/theme";
 
@@ -16,9 +16,7 @@ const PaidBookings = ({ navigation, refreshing, onRefresh }) => {
       .filter((booking) => booking.payment_status === true)
       .map((booking) => ({
         ...booking,
-        payment_option: booking.payment_option
-          ? parseFloat(booking.payment_option) * PLATFORM_MARKUP_RATE
-          : 0,
+        payment_option: bookingTotal(booking),
       }));
 
     // Storage bookings don't carry a payment_status flag — a storage booking

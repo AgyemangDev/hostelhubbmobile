@@ -1,15 +1,41 @@
-import React from "react";
-import { Image, Share, StyleSheet, View } from "react-native";
-import { LabeledIconButton } from "../../ui";
+import React, { useContext, useState } from "react";
+import { Alert, Image, Share, StyleSheet, View } from "react-native";
+import { useRouter } from "expo-router";
+import { LabeledIconButton, PressableScale } from "../../ui";
+import { UserContext } from "../../../context/UserContext";
+import market from "../../../services/hubclipsMarket";
 import { useFavorites } from "../../../context/FavoritesContext";
 import { shareUrl } from "../../../utils/links";
 import { clipShare } from "../../../utils/shareText";
 import { colors } from "../../../constants/theme";
 
-/** The column on the right of a clip: poster, Save, views and Share. */
+/** The column on the right of a clip: poster, Save, Message, views and Share. */
 export default function RightActions({ frontImage, views, clipId, clip }) {
   const { isClipFavorite, toggleClipFavorite } = useFavorites();
   const saved = clipId ? isClipFavorite(clipId) : false;
+  const router = useRouter();
+  const { user } = useContext(UserContext);
+  const [opening, setOpening] = useState(false);
+  const posterId = clip?.poster_id;
+  const isMine = Boolean(user?.uid && posterId === user.uid);
+
+  // Questions go through HostelHubb chat, never straight to a phone number.
+  const handleMessage = async () => {
+    if (!user) {
+      Alert.alert("Sign in to message", "Sign in to ask about this room. Your chat stays on HostelHubb.");
+      return;
+    }
+    if (opening) return;
+    setOpening(true);
+    try {
+      const conversation = await market.openChat(clipId);
+      router.push(`/messages/${conversation.id}`);
+    } catch (e) {
+      Alert.alert("Couldn't open the chat", e.message);
+    } finally {
+      setOpening(false);
+    }
+  };
 
   const handleShare = async () => {
     if (!clipId) return;
@@ -22,7 +48,13 @@ export default function RightActions({ frontImage, views, clipId, clip }) {
 
   return (
     <View style={styles.column}>
-      <Image source={{ uri: frontImage }} style={styles.poster} />
+      {posterId ? (
+        <PressableScale onPress={() => router.push(`/hubclips/profile/${posterId}`)} accessibilityRole="button" accessibilityLabel="See who posted this">
+          <Image source={{ uri: frontImage }} style={styles.poster} />
+        </PressableScale>
+      ) : (
+        <Image source={{ uri: frontImage }} style={styles.poster} />
+      )}
       {clipId ? (
         <LabeledIconButton
           variant="onVideo"
@@ -34,6 +66,16 @@ export default function RightActions({ frontImage, views, clipId, clip }) {
           label={saved ? "Saved" : "Save"}
           accessibilityLabel={saved ? "Remove from saved" : "Save this clip"}
           onPress={() => toggleClipFavorite(clipId)}
+        />
+      ) : null}
+      {clipId && posterId && !isMine ? (
+        <LabeledIconButton
+          variant="onVideo"
+          icon="chatbubble-ellipses-outline"
+          size={26}
+          label="Message"
+          accessibilityLabel="Message the poster about this room"
+          onPress={handleMessage}
         />
       ) : null}
       <LabeledIconButton variant="onVideo" icon="eye-outline" size={26} label={String(views ?? "")} />

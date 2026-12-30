@@ -25,6 +25,9 @@
 //   /laundry, /laundry/orders/:id                 -> laundry order flow, one laundry order
 //   /notifications                                -> notification list
 //   /refer/:code                                  -> home (code saved by _layout)
+//   /hubclips/requests                            -> requests on my clips
+//   /messages, /messages/:id                      -> Hubclips chats, one chat
+//   /agents/:id                                   -> a poster's public profile
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export const SITE_URL = "https://hostelhubb.com";
@@ -83,6 +86,10 @@ const ROUTES = [
   [/^\/complaints\/([^/]+)$/, ([id]) => `/complaints/${enc(id)}`],
   [/^\/complaints$/, () => "/complaints"],
   [/^\/notifications$/, () => "/NotificationScreen"],
+  [/^\/hubclips\/requests$/, () => "/hubclips/requests"],
+  [/^\/messages\/([^/]+)$/, ([id]) => `/messages/${enc(id)}`],
+  [/^\/messages$/, () => "/messages"],
+  [/^\/agents\/([^/]+)$/, ([id]) => `/hubclips/profile/${enc(id)}`],
   [/^\/refer\/[^/]+$/, () => "/(tabs)/(index)"],
   [/^\/hostels$/, () => "/(categories)/(hostels)"],
   [/^\/$/, () => "/(tabs)/(index)"],
@@ -90,7 +97,7 @@ const ROUTES = [
 
 // Screens that only make sense signed in. If the user isn't, the link is
 // remembered and opened right after they log in (see MainLayout).
-const NEEDS_LOGIN = [/^\/laundry\/orders/, /^\/bookings/, /^\/wallet$/, /^\/transport\/tickets\//, /^\/complaints/, /^\/notifications$/];
+const NEEDS_LOGIN = [/^\/hubclips\/requests/, /^\/messages/, /^\/laundry\/orders/, /^\/bookings/, /^\/wallet$/, /^\/transport\/tickets\//, /^\/complaints/, /^\/notifications$/];
 
 /**
  * Maps a link to an app route string, or null if it shouldn't navigate.

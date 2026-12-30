@@ -5,6 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { AddHubclippsContext } from "../../../context/AddHubclippsContext";
 import PreviewHubClip from "../../../components/media/hubclipps/PreviewHubClip";
+import ClipPriceCard from "../../../components/cards/hubclipps/ClipPriceCard";
 import { Button, ListRow, PriceBar, StepHeader } from "../../../components/ui";
 import { colors, space, type } from "../../../constants/theme";
 
@@ -45,9 +46,10 @@ export default function Preview() {
       <ScrollView contentContainerStyle={styles.scroll}>
         <Text style={type.title} accessibilityRole="header">This is what students will see</Text>
         <PreviewHubClip item={{ ...draft, id: "preview" }} height={420} />
+        <ClipPriceCard kind={draft.poster_kind === "agent" ? "agent" : "student"} hostelPrice={Number(draft.price) || 0} agentProfit={Number(draft.agent_profit) || 0} />
         <View>
           <ListRow title="Room details" subtitle={[draft.hostel_name, draft.room_type, draft.institution].filter(Boolean).join(" · ")} onPress={() => router.navigate("/AccommodationInfoScreen")} />
-          <ListRow title="Contact and location" subtitle={draft.manager_or_porter_name} onPress={() => router.navigate("/ManagerInfoScreen")} />
+          <ListRow title="Contact and location" subtitle={[draft.manager_or_porter_name, draft.poster_kind === "agent" ? "payment details" : null].filter(Boolean).join(" · ") || undefined} onPress={() => router.navigate("/ManagerInfoScreen")} />
           <ListRow title="Photo and video" onPress={() => router.navigate("/MediaScreen")} last />
         </View>
       </ScrollView>

@@ -14,7 +14,7 @@ import ListingSummary from "../accommodation/ListingSummary";
 import { money } from "../../../utils/formatMoney";
 import { colors, radius } from "../../../constants/theme";
 
-const FEE_RATE = 0.05;
+import { clipStudentPrice } from "../../../constants/hubclipPricing";
 
 export default function SavedClipCard({ item, onPress, onUnsave }) {
   const player = useVideoPlayer(item.video_url || null, (p) => {
@@ -24,7 +24,7 @@ export default function SavedClipCard({ item, onPress, onUnsave }) {
   });
 
   const place = [item.room_type, item.location].filter(Boolean).join(" · ");
-  const price = item.price ? money((Number(item.price) || 0) * (1 + FEE_RATE), { decimals: 0 }) : null;
+  const price = item.price ? money(clipStudentPrice(item), { decimals: 0 }) : null;
 
   return (
     <PressableScale

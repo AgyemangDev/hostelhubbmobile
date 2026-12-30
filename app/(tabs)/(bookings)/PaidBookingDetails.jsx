@@ -7,6 +7,8 @@ import { UserContext } from "../../../context/UserContext";
 import API_BASE_URL from "../../../utils/api/api";
 import { colors } from "../../../constants/theme";
 import StayActions from "../../../components/sections/booking/StayActions";
+import HubclipStaySection from "../../../components/sections/booking/HubclipStaySection";
+import { bookingTotal } from "../../../constants/bookingConstants";
 import TenancyAgreementCard from "../../../components/sections/bookings/TenancyAgreementCard";
 import { DEMO } from "../../../constants/demo";
 
@@ -105,7 +107,7 @@ const PaidBookingDetails = () => {
 
         <View style={styles.row}>
           <Text style={styles.label}>Amount paid</Text>
-          <Text style={styles.value}>GHS {Number(booking.payment_option || 0).toFixed(2)}</Text>
+          <Text style={styles.value}>GHS {bookingTotal(booking).toFixed(2)}</Text>
         </View>
 
         {booking.payment_date && (
@@ -133,6 +135,12 @@ const PaidBookingDetails = () => {
       {booking.type !== "hubclip" ? (
         <View style={styles.agreement}>
           <TenancyAgreementCard bookingId={booking.id || bookingId} />
+        </View>
+      ) : null}
+
+      {booking.type === "hubclip" && booking.payment_status ? (
+        <View style={styles.agreement}>
+          <HubclipStaySection bookingId={booking.id || bookingId} hubclipId={booking.accommodation_id || booking.hubclip?.id} />
         </View>
       ) : null}
 

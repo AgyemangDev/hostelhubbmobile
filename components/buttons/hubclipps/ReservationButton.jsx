@@ -7,15 +7,15 @@ import { Button, PressableScale, Sheet } from "../../ui";
 import { money } from "../../../utils/formatMoney";
 import { colors, onVideo, radius, space, type } from "../../../constants/theme";
 
-const FEE_RATE = 0.05;
+import { DEFAULT_FEE_RATE } from "../../../constants/hubclipPricing";
 
 /**
  * Price on the left, white Reserve pill on the right. Tapping Reserve opens
  * a confirmation sheet with the full price breakdown before anything is sent.
  */
-export default function ReservationButton({ onPress, price, onBookingComplete, title }) {
+export default function ReservationButton({ onPress, price, feeRate = DEFAULT_FEE_RATE, onBookingComplete, title }) {
   const base = Number(price) || 0;
-  const fee = Math.round(base * FEE_RATE * 100) / 100;
+  const fee = Math.round(base * (Number(feeRate) || DEFAULT_FEE_RATE) * 100) / 100;
   const total = base + fee;
   const { user, userInfo } = useContext(UserContext);
   const [showAuth, setShowAuth] = useState(false);
@@ -65,7 +65,7 @@ export default function ReservationButton({ onPress, price, onBookingComplete, t
           {title ? <Text style={type.bodyStrong}>{title}</Text> : null}
           <View style={styles.breakdown}>
             <View style={styles.line}><Text style={type.body}>Room, full year</Text><Text style={type.body}>{money(base)}</Text></View>
-            <View style={styles.line}><Text style={type.body}>Service fee (5%)</Text><Text style={type.body}>{money(fee)}</Text></View>
+            <View style={styles.line}><Text style={type.body}>Service fee ({Math.round((Number(feeRate) || DEFAULT_FEE_RATE) * 1000) / 10}%)</Text><Text style={type.body}>{money(fee)}</Text></View>
             <View style={[styles.line, styles.total]}><Text style={[type.bodyStrong, { fontWeight: "800" }]}>Total</Text><Text style={[type.bodyStrong, { fontWeight: "800" }]}>{money(total)}</Text></View>
           </View>
           <View style={styles.reassure}>

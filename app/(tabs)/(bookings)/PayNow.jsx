@@ -13,7 +13,7 @@ import { initiatePayment } from "../../../services/paymentService";
 import { usePaymentConfirmation } from "../../../hooks/usePaymentConfirmation";
 import { SafeAreaView } from "react-native-safe-area-context";
 import API_BASE_URL from "../../../utils/api/api";
-import { PLATFORM_MARKUP_RATE } from "../../../constants/bookingConstants";
+import { bookingFeeRate, bookingTotal } from "../../../constants/bookingConstants";
 import {
   clearPendingReferral,
   getPendingReferral,
@@ -188,7 +188,7 @@ const PayNow = () => {
   // BookingCard). This screen was showing the raw figure instead, so a
   // student would see one amount here and then get charged 5% more —
   // matching it to what's actually charged server-side.
-  const amount = Number(payment_option || 0) * PLATFORM_MARKUP_RATE;
+  const amount = bookingTotal(bookingData);
 
   /* ── Handlers ── */
   // Amount is computed server-side from the booking record — never sent
@@ -286,7 +286,7 @@ const PayNow = () => {
 
           <PropertyCard accommodationInfo={accommodationInfo} room_type={room_type} />
 
-          <AmountSection price={price} amount={amount} />
+          <AmountSection price={price} amount={amount} feeRate={bookingFeeRate(bookingData)} />
 
           <BookingDetails booking_date={booking_date} status={status} accommodationInfo={accommodationInfo} />
 

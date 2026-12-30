@@ -109,6 +109,7 @@ export default function HubClip({ item, height, isActive }) {
         <ReservationButton
           onPress={handleReserve}
           price={item.price}
+          feeRate={item.student_fee_rate}
           title={item.hostel_name}
           onBookingComplete={handleBookingComplete}
         />

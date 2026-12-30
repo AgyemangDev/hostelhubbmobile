@@ -11,6 +11,14 @@ export const AddHubclippsContext = createContext();
 
 const INITIAL_DRAFT = {
   poster_type: "student",
+  // "student" sells their own room; "agent" adds a profit on top.
+  poster_kind: "student",
+  // A hostel someone already saved (contact and payout details reused).
+  place_id: null,
+  place: null, // { name, has_contact, payout_on_file, is_hostelhubb_partner, payout_hint }
+  agent_profit: "",
+  contact_role: "",
+  payout: { type: "mobile_money", provider: "", account_number: "", account_name: "" },
   student_id: null,
   hostel_name: "",
   category: "",

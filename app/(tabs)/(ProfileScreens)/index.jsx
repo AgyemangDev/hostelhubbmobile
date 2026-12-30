@@ -20,6 +20,9 @@ const ACCOUNT_LINKS = [
   { icon: "cash-outline", label: "Transactions & rewards", route: "transactions" },
   { icon: "notifications-outline", label: "Notifications", href: "/NotificationScreen" },
   { icon: "construct-outline", label: "Problems I've reported", href: "/complaints" },
+  { icon: "chatbubbles-outline", label: "Messages", href: "/messages" },
+  { icon: "videocam-outline", label: "My Hubclips", href: "/hubclips/requests" },
+  { icon: "briefcase-outline", label: "Agent profile", href: "/hubclips/agent-profile" },
 ];
 
 const LEARN_LINKS = [

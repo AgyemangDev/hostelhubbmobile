@@ -1,11 +1,29 @@
-import React, { useState } from "react";
-import { Linking, ScrollView, StyleSheet, View } from "react-native";
+import React, { useContext, useState } from "react";
+import { Alert, Linking, ScrollView, StyleSheet, View } from "react-native";
 import Text from "../../../components/ui/typography/BaseText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { Button, CheckboxRow, Eyebrow, FadeIn, IconButton, PriceBar } from "../../../components/ui";
 import { colors, radius, space, type } from "../../../constants/theme";
+import PosterKindCard from "../../../components/cards/hubclipps/PosterKindCard";
+import { AddHubclippsContext } from "../../../context/AddHubclippsContext";
+import market from "../../../services/hubclipsMarket";
+
+const KINDS = [
+  {
+    kind: "student",
+    icon: "home-outline",
+    title: "I'm moving out of my room",
+    body: "Pass your room on to another student. You're paid into your HostelHubb wallet after they move in.",
+  },
+  {
+    kind: "agent",
+    icon: "briefcase-outline",
+    title: "I'm an agent",
+    body: "Post rooms you can show students and add your profit. You need an agent profile first.",
+  },
+];
 
 const TERMS_URL = "https://hostelhubb.com/terms/hubclipps";
 
@@ -21,6 +39,27 @@ const SCREEN_EDGES = ["top", "left", "right"];
 export default function IntroductionScreen() {
   const router = useRouter();
   const [agreed, setAgreed] = useState(false);
+  const [checking, setChecking] = useState(false);
+  const { draft, setDraft } = useContext(AddHubclippsContext);
+  const kind = draft.poster_kind === "agent" ? "agent" : "student";
+
+  const start = async () => {
+    if (kind !== "agent") return router.push("/AccommodationInfoScreen");
+    setChecking(true);
+    try {
+      const profile = await market.myAgentProfile();
+      if (!profile) return router.push({ pathname: "/hubclips/agent-profile", params: { next: "post" } });
+      if (profile.status !== "active") {
+        Alert.alert("Agent profile paused", "Your agent profile isn't active right now. Contact HostelHubb support.");
+        return;
+      }
+      router.push("/AccommodationInfoScreen");
+    } catch (e) {
+      Alert.alert("Couldn't check your profile", e.message);
+    } finally {
+      setChecking(false);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.screen} edges={SCREEN_EDGES}>
@@ -30,10 +69,25 @@ export default function IntroductionScreen() {
       <ScrollView contentContainerStyle={styles.scroll}>
         <FadeIn style={{ gap: space.xs }}>
           <Eyebrow>HUBCLIPS · POST A ROOM</Eyebrow>
-          <Text style={styles.title} accessibilityRole="header">Moving out? Find the next student for your room.</Text>
+          <Text style={styles.title} accessibilityRole="header">Post a room students can book.</Text>
           <Text style={[type.body, { color: colors.textSecondary }]}>
-            Post a short video tour. Students near your campus book through HostelHubb, and we handle the rest.
+            Post a short video tour. Students near your campus book and pay through HostelHubb, and we handle the rest.
           </Text>
+        </FadeIn>
+
+        <FadeIn delay={40} style={{ gap: space.sm }}>
+          <Text style={type.bodyStrong}>Who's posting?</Text>
+          {KINDS.map((k) => (
+            <PosterKindCard
+              key={k.kind}
+              icon={k.icon}
+              title={k.title}
+              body={k.body}
+              selected={kind === k.kind}
+              onPress={() => setDraft({ ...draft, poster_kind: k.kind, poster_type: k.kind })}
+            />
+          ))}
+          <Button title="My clips and requests" variant="ghost" onPress={() => router.push("/hubclips/requests")} />
         </FadeIn>
 
         <FadeIn delay={80} style={{ gap: space.lg }}>
@@ -66,7 +120,7 @@ export default function IntroductionScreen() {
               </Text>
             }
           />
-          <Button title="Get started" disabled={!agreed} onPress={() => router.push("/AccommodationInfoScreen")} />
+          <Button title="Get started" disabled={!agreed} loading={checking} onPress={start} />
         </View>
       </PriceBar>
     </SafeAreaView>

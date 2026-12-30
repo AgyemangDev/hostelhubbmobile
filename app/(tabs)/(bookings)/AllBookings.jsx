@@ -3,7 +3,7 @@ import { View, StyleSheet, ScrollView, RefreshControl } from "react-native";
 import BookingList from "../../../components/lists/bookings/BookingList";
 import { useBookingsContext } from "../../../context/BookingsContext";
 import BookingsSkeleton from "../../../components/skeletons/bookings/BookingsSkeleton";
-import { PLATFORM_MARKUP_RATE } from "../../../constants/bookingConstants";
+import { bookingTotal } from "../../../constants/bookingConstants";
 import { EmptyState } from "../../../components/ui";
 import { colors } from "../../../constants/theme";
 
@@ -15,9 +15,7 @@ const AllBookings = ({ navigation, refreshing, onRefresh }) => {
   const processedBookings = useMemo(() => {
     const enrichedHostelBookings = (bookings || []).map((booking) => ({
       ...booking,
-      payment_option: booking.payment_option
-        ? parseFloat(booking.payment_option) * PLATFORM_MARKUP_RATE
-        : 0,
+      payment_option: bookingTotal(booking),
     }));
 
     // Unpaid bus trips belong here too: the seat hold is still running and this

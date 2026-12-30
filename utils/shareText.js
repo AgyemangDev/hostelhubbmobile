@@ -9,7 +9,7 @@ import { listingFacts, listingPlace } from "./listingFacts";
 import roomLabel from "./roomLabel";
 import { money } from "./formatMoney";
 
-const FEE_RATE = 0.05;
+import { clipStudentPrice } from "../constants/hubclipPricing";
 const priceText = (n) => money(n, { decimals: 0 });
 
 /** { title, message } for Share.share. */
@@ -29,7 +29,7 @@ export function clipShare(clip = {}, link) {
   const area = String(clip.location || "").split(",")[0].trim();
   const where = [area, clip.institution].filter(Boolean).join(", ");
   const room = roomLabel(clip.room_type);
-  const price = Number(clip.price) ? `${priceText(Number(clip.price) * (1 + FEE_RATE))} a year` : null;
+  const price = Number(clip.price) ? `${priceText(clipStudentPrice(clip))} a year` : null;
   const details = [[room, where].filter(Boolean).join(" in "), price].filter(Boolean).join(" · ");
   return {
     title: `${name} on HostelHubb`,

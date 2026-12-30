@@ -7,7 +7,7 @@ import LeftInfo from "./LeftInfo";
 import { money } from "../../../utils/formatMoney";
 import { colors, onVideo, radius, space } from "../../../constants/theme";
 
-const FEE_RATE = 0.05;
+import { clipStudentPrice, quoteClip } from "../../../constants/hubclipPricing";
 
 /**
  * A clip drawn with the same pieces as the live feed (video, LeftInfo, price
@@ -15,7 +15,10 @@ const FEE_RATE = 0.05;
  * The Reserve pill is drawn but not tappable here.
  */
 export default function PreviewHubClip({ item, height = 420 }) {
-  const price = Number(item.price) || 0;
+  // A draft has the hostel's price and the agent's profit; a saved clip has its own total.
+  const total = item.id === "preview"
+    ? quoteClip({ kind: item.poster_kind, hostelPrice: item.price, agentProfit: item.agent_profit }).studentPays
+    : clipStudentPrice(item);
   return (
     <View style={[styles.frame, { height }]}>
       {item.video_url ? (
@@ -31,7 +34,7 @@ export default function PreviewHubClip({ item, height = 420 }) {
       </View>
       <View pointerEvents="none" style={styles.bar}>
         <View>
-          <Text style={styles.price}>{money(price * (1 + FEE_RATE), { decimals: 0 })}</Text>
+          <Text style={styles.price}>{money(total, { decimals: 0 })}</Text>
           <Text style={styles.caption}>per year, fees included</Text>
         </View>
         <View style={styles.pill}>
