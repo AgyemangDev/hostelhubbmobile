@@ -9,31 +9,34 @@ import LogoutButton from "../../../components/buttons/profile/LogoutButton";
 import DeleteAccountButton from "../../../components/buttons/profile/DeleteAccountButton";
 import ProfileLinkItem from "../../../components/lists/profile/ProfileLinkItem";
 import ReferralShareCard from "../../../components/cards/referral/ReferralShareCard";
+import ProfileHero from "../../../components/headers/profile/ProfileHero";
+import QuickActions from "../../../components/cards/profile/QuickActions";
+import GlassPromoCard from "../../../components/cards/home/GlassPromoCard";
+import { HOME_PROMOS } from "../../../constants/homePromos";
 import NoAccountPrompt from "../../../components/feedback/auth/NoAccountPrompt";
-import { Button, Card, Icon, PressableScale, Text } from "../../../components/ui";
+import { Button, Card, Icon, Text } from "../../../components/ui";
 import { money } from "../../../utils/formatMoney";
 import { versionLabel } from "../../../utils/appStore";
 import { colors, radius, space } from "../../../constants/theme";
 
+const QUICK_ACTIONS = [
+  { icon: "chatbubbles-outline", label: "Messages", href: "/messages" },
+  { icon: "videocam-outline", label: "My Hubclips", href: "/hubclips/requests" },
+  { icon: "notifications-outline", label: "Alerts", href: "/NotificationScreen" },
+  { icon: "construct-outline", label: "Reported", href: "/complaints" },
+];
+
 const ACCOUNT_LINKS = [
   { icon: "person-circle-outline", label: "Personal info", route: "personalInfo" },
   { icon: "cash-outline", label: "Transactions & rewards", route: "transactions" },
-  { icon: "notifications-outline", label: "Notifications", href: "/NotificationScreen" },
-  { icon: "construct-outline", label: "Problems I've reported", href: "/complaints" },
-  { icon: "chatbubbles-outline", label: "Messages", href: "/messages" },
-  { icon: "videocam-outline", label: "My Hubclips", href: "/hubclips/requests" },
   { icon: "briefcase-outline", label: "Agent profile", href: "/hubclips/agent-profile" },
 ];
 
 const LEARN_LINKS = [
   { icon: "people-outline", label: "Our referral program", route: "referralInfo" },
-  { icon: "trending-up-outline", label: "Earn as a Hubclips agent", href: "/hubclips/become-agent" },
   { icon: "briefcase-outline", label: "How HostelHubb works", route: "howHostelHubbWorks" },
   { icon: "help-circle-outline", label: "About us", link: "https://hostelhubb.com" },
 ];
-
-const initials = (first, last) =>
-  [first, last].map((s) => s?.trim()?.[0]).filter(Boolean).join("").toUpperCase() || "?";
 
 function LinkGroup({ title, items, onNavigate }) {
   return (
@@ -62,7 +65,6 @@ const Profile = () => {
     );
   }
 
-  const name = `${userInfo.first_name ?? ""} ${userInfo.surname ?? ""}`.trim() || "Your profile";
   const joined = userInfo.created_at
     ? new Date(userInfo.created_at).toLocaleDateString("en-US", { month: "long", year: "numeric" })
     : null;
@@ -73,23 +75,15 @@ const Profile = () => {
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Text style={styles.screenTitle} accessibilityRole="header">Profile</Text>
 
-        {/* Who you are */}
-        <PressableScale
-          onPress={() => navigation.navigate("personalInfo")}
-          accessibilityRole="button"
-          accessibilityLabel={`${name}, edit personal info`}
-          style={styles.identity}
-        >
-          <View style={styles.avatar}>
-            <Text style={styles.avatarText}>{initials(userInfo.first_name, userInfo.surname)}</Text>
-          </View>
-          <View style={{ flex: 1, gap: 2 }}>
-            <Text variant="heading" numberOfLines={1}>{name}</Text>
-            {userInfo.email ? <Text variant="caption" tone="secondary" numberOfLines={1}>{userInfo.email}</Text> : null}
-            {joined ? <Text variant="caption" tone="secondary">Member since {joined}</Text> : null}
-          </View>
-          <Icon name="chevron-forward" size={18} tone="secondary" />
-        </PressableScale>
+        <ProfileHero
+          firstName={userInfo.first_name}
+          surname={userInfo.surname}
+          email={userInfo.email}
+          joined={joined}
+          onEdit={() => navigation.navigate("personalInfo")}
+        />
+
+        <QuickActions items={QUICK_ACTIONS} />
 
         {/* Invite friends */}
         <ReferralShareCard code={userInfo.referral_code} onLearnMore={() => navigation.navigate("referralInfo")} />
@@ -105,6 +99,8 @@ const Profile = () => {
           </View>
           <Button title="Withdraw" variant="secondary" size="sm" onPress={() => router.push("/wallet")} />
         </Card>
+
+        <GlassPromoCard promo={HOME_PROMOS.agent} style={styles.promo} />
 
         <LinkGroup title="ACCOUNT" items={ACCOUNT_LINKS} onNavigate={navigation.navigate} />
         <LinkGroup title="LEARN MORE" items={LEARN_LINKS} onNavigate={navigation.navigate} />
@@ -131,9 +127,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { paddingHorizontal: space.lg, paddingTop: space.xs, paddingBottom: space.xxxl, gap: space.lg },
   screenTitle: { fontSize: 28, lineHeight: 34, fontWeight: "800", letterSpacing: -0.3, color: colors.text },
-  identity: { flexDirection: "row", alignItems: "center", gap: space.md },
-  avatar: { width: 60, height: 60, borderRadius: 30, backgroundColor: colors.brandSoft, alignItems: "center", justifyContent: "center" },
-  avatarText: { fontSize: 22, fontWeight: "800", color: colors.brand },
+  promo: { marginHorizontal: 0 },
   wallet: { flexDirection: "row", alignItems: "center", gap: space.md },
   walletIcon: { width: 40, height: 40, borderRadius: radius.md, backgroundColor: colors.brandSoft, alignItems: "center", justifyContent: "center" },
   walletAmount: { fontSize: 20, lineHeight: 26, fontWeight: "800", color: colors.text },

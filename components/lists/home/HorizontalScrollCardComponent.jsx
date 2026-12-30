@@ -6,7 +6,7 @@ import { EmptyState } from "../../ui";
 
 const LABEL = { hostel: "hostels", homestel: "homestels", apartment: "apartments" };
 
-export default function HorizontalScrollCardComponent({ category = "all" }) {
+export default function HorizontalScrollCardComponent({ category = "all", renderAfter }) {
   const { randomAccommodations, randomLoading } = useContext(AccommodationContext);
 
   const list = useMemo(() => {
@@ -17,7 +17,7 @@ export default function HorizontalScrollCardComponent({ category = "all" }) {
 
   // While loading, draw every section (title + placeholder cards) so the page
   // has its final shape straight away; each rail shows its shimmer until data arrives.
-  if (randomLoading) return <HorizontalScrollCardList accommodations={[]} />;
+  if (randomLoading) return <HorizontalScrollCardList accommodations={[]} renderAfter={renderAfter} />;
 
   if (list.length === 0) {
     return (
@@ -31,5 +31,5 @@ export default function HorizontalScrollCardComponent({ category = "all" }) {
     );
   }
 
-  return <HorizontalScrollCardList accommodations={list} />;
+  return <HorizontalScrollCardList accommodations={list} renderAfter={renderAfter} />;
 }

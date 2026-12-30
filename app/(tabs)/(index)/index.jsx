@@ -10,7 +10,7 @@ import StorageBannerSlider from "../../../components/banners/home/StorageBannerS
 import notificationService from "../../../lib/firebase/notificationService";
 import { UserContext } from "../../../context/UserContext";
 import NotificationPromptBanner from "../../../components/banners/home/NotificationPromptBanner";
-import AgentPromoBanner from "../../../components/banners/home/AgentPromoBanner";
+import ServicePromo from "../../../components/sections/home/ServicePromo";
 import { colors } from "../../../constants/theme";
 
 const Index = () => {
@@ -87,8 +87,8 @@ const Index = () => {
 
         <CategoryNavigationCards />
         <StorageBannerSlider />
-        <AgentPromoBanner />
-        <HorizontalScrollCardComponent />
+        {/* Service ads (laundry, campus agents, transport and storage) sit between the rails. */}
+        <HorizontalScrollCardComponent renderAfter={(slot) => <ServicePromo slot={slot} />} />
         <WhyHostelHubb />
       </Animated.ScrollView>
     </SafeAreaView>

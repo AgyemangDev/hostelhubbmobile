@@ -1,28 +1,24 @@
-// The Hubclips agent programme, as it is pitched in the app (home banner,
-// a slide in the clips feed, and app/hubclips/become-agent). The website's
-// /agents page tells the same story; keep the two in step.
-import { quoteClip } from "./hubclipPricing";
+// The Hubclips campus agent programme, as it is pitched in the app (home
+// card, a slide in the clips feed, Profile and app/hubclips/become-agent).
+// Students see these ads too, so they say what an agent does and that agents
+// get paid, without prices or how earnings are worked out. The pricing
+// itself is shown to agents when they post (app/hubclips/new).
 
 export const AGENT_SHARE_URL = "https://hostelhubb.com/agents";
 
-// A worked example, priced the way the server prices it.
-export const AGENT_EXAMPLE = (() => {
-  const hostelPrice = 3600;
-  const profit = 400;
-  return { hostelPrice, profit, ...quoteClip({ kind: "agent", hostelPrice, agentProfit: profit }) };
-})();
+export const AGENT_SHARE_MESSAGE = `Become a campus agent on HostelHubb. Post room tours around your school and get paid when students book: ${AGENT_SHARE_URL}`;
 
 export const AGENT_STEPS = [
-  { icon: "person-circle-outline", title: "Set up your agent profile", subtitle: "Your name, your school and a short bio. Students see it on every room you post." },
-  { icon: "videocam-outline", title: "Post a room tour", subtitle: "Film a short video of a room near your campus, set the hostel's price and add your profit." },
-  { icon: "chatbubbles-outline", title: "Answer students in the app", subtitle: "Accept booking requests and chat with students on HostelHubb. Everything stays on record." },
-  { icon: "wallet-outline", title: "Get paid", subtitle: "The student pays through HostelHubb, the hostel is paid straight away, and your profit lands in your wallet once they move in." },
+  { icon: "person-circle-outline", title: "Set up your profile", subtitle: "Your name, your school and a few words about you." },
+  { icon: "videocam-outline", title: "Post room tours", subtitle: "Film short videos of rooms around your campus." },
+  { icon: "chatbubbles-outline", title: "Reply to students", subtitle: "Accept bookings and chat with students in the app." },
+  { icon: "wallet-outline", title: "Get paid", subtitle: "Students pay on HostelHubb. Your earnings go to your wallet once they move in." },
 ];
 
 export const AGENT_PERKS = [
-  { icon: "cash-outline", title: "You set your profit", body: "Add what your time is worth on top of the hostel's price." },
-  { icon: "school-outline", title: "Any campus", body: "Agents are welcome at every university and college HostelHubb serves." },
-  { icon: "shield-checkmark-outline", title: "No chasing payments", body: "Students pay through HostelHubb, so you never handle cash." },
+  { icon: "time-outline", title: "On your own time", body: "Film rooms between lectures or at weekends." },
+  { icon: "school-outline", title: "Any campus", body: "Agents are welcome at every school HostelHubb serves." },
+  { icon: "shield-checkmark-outline", title: "Paid through the app", body: "Students pay on HostelHubb, so you never chase anyone for money." },
 ];
 
 export const AGENT_RULES = [

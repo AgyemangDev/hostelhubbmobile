@@ -21,7 +21,7 @@ const KINDS = [
     kind: "agent",
     icon: "briefcase-outline",
     title: "I'm an agent",
-    body: "Post rooms you can show students and add your profit. You need an agent profile first.",
+    body: "Post room tours around your campus and get paid when students book. You need an agent profile first.",
   },
 ];
 

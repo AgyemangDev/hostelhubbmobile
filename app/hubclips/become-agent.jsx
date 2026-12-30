@@ -1,33 +1,26 @@
 import React from "react";
-import { ScrollView, Share, StyleSheet, View } from "react-native";
+import { ImageBackground, ScrollView, Share, StyleSheet, View } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
-import { Button, Card, DetailRow, Divider, FeatureCard, Notice, PriceBar, ScreenHeader, Section, Text, Timeline } from "../../components/ui";
-import { AGENT_EXAMPLE, AGENT_PERKS, AGENT_RULES, AGENT_SHARE_URL, AGENT_STEPS } from "../../constants/agentProgram";
-import { AGENT_FEE_RATE } from "../../constants/hubclipPricing";
-import { money } from "../../utils/formatMoney";
-import { colors, space } from "../../constants/theme";
+import { Button, FeatureCard, Notice, PriceBar, ScreenHeader, Section, Text, Timeline } from "../../components/ui";
+import { AGENT_PERKS, AGENT_RULES, AGENT_SHARE_MESSAGE, AGENT_STEPS } from "../../constants/agentProgram";
+import { colors, radius, space } from "../../constants/theme";
 
-const pct = `${AGENT_FEE_RATE * 100}%`;
-
-/** What being a Hubclips agent means, with a worked example, and the way in. */
+/** What a campus agent does, and the way in. */
 export default function BecomeAgent() {
-  const invite = () =>
-    Share.share({
-      message: `Earn from rooms around your campus as a HostelHubb agent. Post room tours, add your profit and get paid through HostelHubb: ${AGENT_SHARE_URL}`,
-    }).catch(() => {});
+  const invite = () => Share.share({ message: AGENT_SHARE_MESSAGE }).catch(() => {});
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right"]}>
       <ScreenHeader title="Become an agent" onBack={() => router.back()} />
       <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.hero}>
-          <Text variant="eyebrow" tone="brand">HUBCLIPS AGENTS</Text>
-          <Text variant="display">Earn from the rooms you know around campus</Text>
-          <Text tone="secondary">
-            Students trust students. Show them real rooms near your school, set your profit, and HostelHubb takes care of the booking and the payment.
-          </Text>
-        </View>
+        <ImageBackground source={require("../../assets/images/promos/room-tour.jpg")} style={styles.hero} imageStyle={styles.heroImage} resizeMode="cover">
+          <LinearGradient colors={["rgba(0,0,0,0)", "rgba(0,0,0,0.7)"]} style={[StyleSheet.absoluteFill, styles.heroImage]} />
+          <Text variant="label" style={styles.heroEyebrow}>CAMPUS AGENTS</Text>
+          <Text variant="display" style={styles.heroTitle}>Get paid as a campus agent</Text>
+          <Text style={styles.heroBody}>Post room tours around your school. Students book, you get paid.</Text>
+        </ImageBackground>
 
         <View style={styles.perks}>
           {AGENT_PERKS.map((p) => (
@@ -37,20 +30,6 @@ export default function BecomeAgent() {
 
         <Section title="How it works">
           <Timeline variant="guide" steps={AGENT_STEPS} />
-        </Section>
-
-        <Section title="What you earn" subtitle="One room, priced the way HostelHubb prices it">
-          <Card style={{ gap: space.xs }}>
-            <DetailRow label="Hostel's price" value={money(AGENT_EXAMPLE.hostelPrice, { decimals: 0 })} />
-            <DetailRow label="Your profit" value={`+ ${money(AGENT_EXAMPLE.profit, { decimals: 0 })}`} />
-            <DetailRow label="Students see" value={money(AGENT_EXAMPLE.studentPays, { decimals: 0 })} />
-            <Divider />
-            <DetailRow label={`HostelHubb's ${pct} from your profit`} value={`− ${money(AGENT_EXAMPLE.agentFee, { decimals: 0 })}`} />
-            <DetailRow label="You keep" value={money(AGENT_EXAMPLE.agentNet, { decimals: 0 })} valueStyle={styles.keep} />
-          </Card>
-          <Text variant="caption" tone="secondary">
-            Students pay {pct} on top of your price and you give {pct} of it from your profit. The hostel is paid as soon as the student pays; your profit goes to your HostelHubb wallet once they move in.
-          </Text>
         </Section>
 
         <Section title="The rules">
@@ -69,7 +48,10 @@ export default function BecomeAgent() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { padding: space.md, gap: space.xl, paddingBottom: space.xxl },
-  hero: { gap: space.xs },
+  hero: { height: 240, justifyContent: "flex-end", padding: space.lg, gap: space.xxs },
+  heroImage: { borderRadius: radius.xl },
+  heroEyebrow: { color: "rgba(255,255,255,0.85)", letterSpacing: 1 },
+  heroTitle: { color: "#FFFFFF" },
+  heroBody: { color: "rgba(255,255,255,0.9)" },
   perks: { gap: space.sm },
-  keep: { color: colors.brand },
 });
