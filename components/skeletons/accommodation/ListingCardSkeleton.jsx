@@ -10,7 +10,7 @@ import { space } from "../../../constants/theme";
 export default function ListingCardSkeleton({ variant = "full" }) {
   const { width } = useWindowDimensions();
   const rail = variant === "rail";
-  const photo = rail ? 236 : width - space.md * 2;
+  const photo = rail ? 236 : (width - space.lg * 2) / (16 / 10);
   return (
     <View style={[styles.card, rail && { width: 236 }]}>
       <Skeleton variant="image" height={photo} />

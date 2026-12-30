@@ -1,19 +1,18 @@
-// screens/SearchScreen.jsx - USE CONTEXT
-
-import React, { useContext } from "react";
-import { View, StyleSheet, SafeAreaView, Platform, Keyboard } from "react-native";
-import Text from "../components/ui/typography/BaseText";
-import { colors, space, type } from "../constants/theme";
+// app/SearchScreen.jsx — search hostels by name, area or school, with filters.
+import React, { useContext, useState } from "react";
+import { Keyboard, StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useLocalSearchParams } from "expo-router";
 import { AccommodationContext } from "../context/AccommodationContext";
 import CardListScreen from "../components/lists/accommodation/CardListScreen";
-import EmptyFeedState from "../components/feedback/hubclipps/EmptyFeedState"
+import SkeletonCards from "../components/skeletons/accommodation/SkeletonCard";
 import FilterSheet from "../components/sheets/accommodation/FilterSheet";
 import FilterButton from "../components/buttons/accommodation/FilterButton";
-import { useState } from "react";
-import { KeyboardView, SearchField } from "../components/ui";
-import { useLocalSearchParams } from "expo-router";
+import { Button, EmptyState, KeyboardView, SearchField, Text } from "../components/ui";
+import { colors, space } from "../constants/theme";
 
-const SearchScreen = () => {
+export default function SearchScreen() {
+  const insets = useSafeAreaInsets();
   const {
     accommodations,
     loading,
@@ -24,6 +23,7 @@ const SearchScreen = () => {
     searchQuery,
     setSearchQuery,
     filters,
+    clearFilters,
   } = useContext(AccommodationContext);
 
   // Home's filter button opens this screen with ?filters=1 to go straight to the sheet.
@@ -36,7 +36,7 @@ const SearchScreen = () => {
     setFilterOpen(true);
   };
 
-  const dataToShow = searchQuery ? searchAccommodations : accommodations;
+  const results = searchQuery ? searchAccommodations : accommodations;
   const isLoading = searchQuery ? searchLoading : loading;
   const activeFilterCount =
     filters.roomTypes.length +
@@ -48,61 +48,61 @@ const SearchScreen = () => {
     (filters.availableOnly ? 1 : 0) +
     (filters.priceRange[0] > 2000 || filters.priceRange[1] < 30000 ? 1 : 0);
 
-  return (
-    <SafeAreaView style={styles.container}>
-      <KeyboardView>
+  const summary = isLoading && !results.length
+    ? "Finding places…"
+    : `${results.length} ${results.length === 1 ? "place" : "places"} to stay${searchQuery ? ` for “${searchQuery.trim()}”` : ""}`;
 
-      {/* SEARCH + FILTER ROW */}
-      <View style={styles.searchRow}>
-        <View style={styles.searchFlex}>
-          <SearchField
-            autoFocus={openFilters !== "1"}
-            placeholder="Hostel, area or school"
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-          />
+  return (
+    <View style={[styles.screen, { paddingTop: insets.top }]}>
+      <KeyboardView>
+        <View style={styles.searchRow}>
+          <View style={styles.searchFlex}>
+            <SearchField
+              autoFocus={openFilters !== "1"}
+              placeholder="Hostel, area or school"
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+            />
+          </View>
+          <FilterButton onPress={openFilterSheet} activeCount={activeFilterCount} />
         </View>
 
-        <FilterButton onPress={openFilterSheet} activeCount={activeFilterCount} />
-      </View>
+        <View style={styles.summary}>
+          <Text variant="bodyStrong" numberOfLines={1} style={styles.summaryText}>{summary}</Text>
+          {activeFilterCount > 0 ? (
+            <Button title="Clear filters" variant="ghost" size="sm" onPress={clearFilters} />
+          ) : null}
+        </View>
 
-      <View style={styles.resultSummary}>
-        <Text style={styles.resultCount}>
-          {isLoading ? "Finding places…" : `${dataToShow.length} place${dataToShow.length === 1 ? "" : "s"} to stay`}
-        </Text>
-        {activeFilterCount > 0 && <Text style={styles.filteredLabel}>Filters applied</Text>}
-      </View>
-
-      <FilterSheet
-        visible={filterOpen}
-        onClose={() => setFilterOpen(false)}
-      />
-
-      {/* RESULTS */}
-      {dataToShow.length === 0 && !isLoading ? (
-        <EmptyFeedState />
-      ) : (
-        <View style={styles.listContainer}>
+        {isLoading && !results.length ? (
+          <View style={styles.pad}><SkeletonCards /></View>
+        ) : !results.length ? (
+          <EmptyState
+            variant="fill"
+            icon="search-outline"
+            title="No places match"
+            body={activeFilterCount ? "Try fewer filters, or search another area or school." : "Try another hostel name, area or school."}
+            action={activeFilterCount ? <Button title="Clear filters" variant="secondary" onPress={clearFilters} /> : null}
+          />
+        ) : (
           <CardListScreen
-            hostels={dataToShow}
+            hostels={results}
             loading={isLoading}
             onEndReached={!searchQuery && hasMore ? loadMore : null}
           />
-        </View>
-      )}
+        )}
       </KeyboardView>
-    </SafeAreaView>
-  );
-};
 
-export default SearchScreen;
+      <FilterSheet visible={filterOpen} onClose={() => setFilterOpen(false)} />
+    </View>
+  );
+}
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.background, paddingTop: Platform.OS === "android" ? 30 : 0 },
-  searchRow: { flexDirection: "row", alignItems: "center", paddingHorizontal: space.lg, paddingTop: space.sm, marginBottom: space.sm, gap: space.xxs },
+  screen: { flex: 1, backgroundColor: colors.background },
+  searchRow: { flexDirection: "row", alignItems: "center", paddingHorizontal: space.lg, paddingTop: space.sm, gap: space.xs },
   searchFlex: { flex: 1 },
-  listContainer: { flex: 1, width: "100%", paddingHorizontal: space.md },
-  resultSummary: { paddingHorizontal: space.lg, marginBottom: space.sm, flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  resultCount: { ...type.bodyStrong, color: colors.text },
-  filteredLabel: { ...type.caption, fontWeight: "700", color: colors.brand },
+  summary: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space.sm, minHeight: 40, paddingHorizontal: space.lg, paddingVertical: space.xs },
+  summaryText: { flex: 1 },
+  pad: { paddingHorizontal: space.lg },
 });

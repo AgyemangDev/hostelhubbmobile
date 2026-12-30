@@ -66,5 +66,5 @@ export default function ShortListCardList() {
 
 const styles = StyleSheet.create({
   pad: { flex: 1, paddingHorizontal: space.lg, paddingTop: space.xl },
-  list: { paddingHorizontal: space.md + 2, paddingTop: space.xs, paddingBottom: space.xxxl },
+  list: { paddingHorizontal: space.lg, paddingTop: space.xs, paddingBottom: space.xxxl },
 });

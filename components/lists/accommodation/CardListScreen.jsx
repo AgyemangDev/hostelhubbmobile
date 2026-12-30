@@ -27,7 +27,6 @@ const CardListScreen = ({ hostels, loading, onEndReached, ListHeaderComponent })
             onPress={() => router.push({ pathname: "/hostel/[id]", params: { id: item.id } })}
           />
         )}
-        ItemSeparatorComponent={() => <View style={{ height: space.xl }} />}
         ListHeaderComponent={ListHeaderComponent}
         onEndReachedThreshold={0.4}
         ListFooterComponent={loading ? <SkeletonCards /> : null}
@@ -52,5 +51,5 @@ export default CardListScreen;
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  content: { paddingTop: space.xs, paddingHorizontal: 2, paddingBottom: space.xxxl },
+  content: { paddingTop: space.xs, paddingHorizontal: space.lg, paddingBottom: space.xxxl, gap: space.xl },
 });

@@ -15,5 +15,5 @@ export default function SkeletonCards({ count = 3 }) {
 }
 
 const styles = StyleSheet.create({
-  list: { paddingHorizontal: space.md, paddingTop: space.sm, gap: space.xl },
+  list: { paddingTop: space.sm, gap: space.xl },
 });
