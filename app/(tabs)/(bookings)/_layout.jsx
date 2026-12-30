@@ -6,7 +6,7 @@ const _layout = () => {
     <Stack initialRouteName="index" screenOptions={{ headerShown: true }}>
       <Stack.Screen
         name="index"
-        options={{ header: () => <StackHeader title="My Bookings" /> }}
+        options={{ header: () => <StackHeader title="Bookings" /> }}
       />
       <Stack.Screen
         name="PayNow"
@@ -15,10 +15,6 @@ const _layout = () => {
       <Stack.Screen
         name="StorageBookingDetails"
         options={{ headerShown: false }}
-      />
-      <Stack.Screen
-        name="PaidBookings"
-        options={{ header: () => <StackHeader title="Paid Bookings" showBack /> }}
       />
       <Stack.Screen
         name="PaidBookingDetails"

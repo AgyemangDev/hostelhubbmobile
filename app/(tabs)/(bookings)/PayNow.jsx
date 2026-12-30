@@ -29,7 +29,6 @@ import PayForMeCard from "../../../components/cards/payments/PayForMeCard";
 import TenancyAgreementCard from "../../../components/sections/bookings/TenancyAgreementCard";
 import DeadlineTimer from "../../../components/feedback/bookings/DeadlineTimer";
 import { colors, space } from "../../../constants/theme";
-import { DEMO } from "../../../constants/demo";
 
 /* ─── Main screen ─────────────────────────────────────────────────────────── */
 const PayNow = () => {
@@ -57,12 +56,6 @@ const PayNow = () => {
 
     (async () => {
       try {
-        if (__DEV__ && DEMO) {
-          const { demoBookings } = require("../../../services/demoData");
-          const demo = await demoBookings.room(String(routeBookingId));
-          if (!cancelled) setBookingData(demo);
-          return;
-        }
         const token = await user.getIdToken(false);
         const res = await fetch(`${API_BASE_URL}/bookings/accommodation/fetch/${routeBookingId}`, {
           headers: { Authorization: `Bearer ${token}` },
@@ -207,15 +200,6 @@ const PayNow = () => {
 
     try {
       setLoading(true);
-
-      // Demo booking: no checkout and no money; the booking is marked paid.
-      if (__DEV__ && DEMO) {
-        const { demoBookings } = require("../../../services/demoData");
-        await demoBookings.payRoom(bookingId);
-        await refetchBookings().catch(() => {});
-        router.replace("(bookings)/PaymentCompleted");
-        return;
-      }
 
       const { authorization_url, reference } = await initiatePayment({
         user,

@@ -10,7 +10,6 @@ import StayActions from "../../../components/sections/booking/StayActions";
 import HubclipStaySection from "../../../components/sections/booking/HubclipStaySection";
 import { bookingTotal } from "../../../constants/bookingConstants";
 import TenancyAgreementCard from "../../../components/sections/bookings/TenancyAgreementCard";
-import { DEMO } from "../../../constants/demo";
 
 const TEAL = "#0D9488";
 
@@ -35,12 +34,6 @@ const PaidBookingDetails = () => {
 
     (async () => {
       try {
-        if (__DEV__ && DEMO) {
-          const { demoBookings } = require("../../../services/demoData");
-          const demo = await demoBookings.room(String(bookingId));
-          if (!cancelled) setBooking(demo);
-          return;
-        }
         const token = await user.getIdToken(false);
         const res = await fetch(`${API_BASE_URL}/bookings/accommodation/fetch/${bookingId}`, {
           headers: { Authorization: `Bearer ${token}` },

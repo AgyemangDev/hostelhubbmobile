@@ -8,8 +8,7 @@ import { getStatusMeta } from "../../../utils/bookingStatus";
 import { UserContext } from "../../../context/UserContext";
 import API_BASE_URL from "../../../utils/api/api";
 import { Button, Card } from "../../ui";
-import { colors, elevation } from "../../../constants/theme";
-import { DEMO } from "../../../constants/demo";
+import { colors } from "../../../constants/theme";
 
 // Delivery info can be changed until the day before the first delivery date.
 // Update this single value for each new cycle.
@@ -61,13 +60,6 @@ const StorageBookingCard = ({ booking, onPress }) => {
     if (!user || updatingStatus) return;
     setUpdatingStatus(true);
     try {
-      if (__DEV__ && DEMO) {
-        const { demoBookings } = require("../../../services/demoData");
-        const { order } = await demoBookings.updateStorage(booking.id, action);
-        setCurrentPickupStatus(order.pickup_status);
-        setCurrentDeliveryStatus(order.delivery_status);
-        return;
-      }
       const token = await user.getIdToken(false);
       const response = await fetch(`${API_BASE_URL}/bookings/storage/${booking.id}/status`, {
         method: "PATCH",
@@ -214,14 +206,14 @@ const StorageBookingCard = ({ booking, onPress }) => {
 };
 
 const styles = StyleSheet.create({
+  // Same frame as TripCard's neighbours on the Bookings tab: no shadow, a
+  // hairline edge, spacing from the list.
   card: {
     backgroundColor: colors.surface,
     padding: 14,
-    borderRadius: 12,
-    marginBottom: 12,
-    borderWidth: 1,
-    borderColor: colors.border,
-    ...elevation.listCard,
+    borderRadius: 16,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.borderStrong,
   },
   topRow: {
     flexDirection: "row",

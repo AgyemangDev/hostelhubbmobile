@@ -2,7 +2,6 @@
 // reviews, waitlist, tenancy agreements) and the public trust endpoint.
 import { auth } from "../lib/firebase/FirebaseConfig";
 import API_BASE_URL from "../utils/api/api";
-import { DEMO } from "../constants/demo";
 
 export class HubError extends Error {
   constructor(message, status, code) {
@@ -13,15 +12,6 @@ export class HubError extends Error {
 }
 
 async function request(path, { method = "GET", body, query, signedIn = true } = {}) {
-  if (__DEV__ && DEMO) {
-    try {
-      const { demoHub } = require("./demoData");
-      const data = await demoHub(path, { method, body });
-      if (data !== undefined) return data;
-    } catch (e) {
-      throw new HubError(e.message, e.status || 400, e.code);
-    }
-  }
   const headers = {};
   if (signedIn) {
     const user = auth.currentUser;

@@ -15,9 +15,8 @@ export const BookingsProvider = ({ children }) => {
   // arrive through their own fetch hook, same shape as the other two.
   const transport = useFetchTransportBookings();
 
-  // Kept as three separate arrays (not merged into one `bookings` list) since
-  // AllBookings.jsx / PaidBookings.jsx / BookingList.jsx branch on
-  // bookings vs storageBookings vs transportBookings individually.
+  // Kept as three separate arrays: components/lists/bookings/TripsList.jsx
+  // shows hostel bookings, storage and bus trips in different sections.
   const bookings = accommodation.bookings || [];
   const storageBookings = storage.bookings || [];
   const transportBookings = transport.bookings || [];

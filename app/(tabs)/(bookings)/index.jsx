@@ -1,24 +1,20 @@
-import React, { useContext, useCallback, useState } from "react";
+import React, { useCallback, useContext, useState } from "react";
 import { View } from "react-native";
-import AllBookings from "./AllBookings";
-import PaidBookings from "./PaidBookings";
+import { useLocalSearchParams } from "expo-router";
 import { UserContext } from "../../../context/UserContext";
 import { useBookingsContext } from "../../../context/BookingsContext";
 import NoAccountPrompt from "../../../components/feedback/auth/NoAccountPrompt";
 import { TabPanels } from "../../../components/ui";
-import { useLocalSearchParams } from "expo-router";
+import TripsList from "../../../components/lists/bookings/TripsList";
 import LaundryOrdersList from "../../../components/lists/laundry/LaundryOrdersList";
+import { colors } from "../../../constants/theme";
 
-const Index = ({ navigation }) => {
+/** Bookings tab: hostel, storage and bus bookings, and laundry orders. */
+export default function Bookings() {
   const { userInfo } = useContext(UserContext);
   const { refetch } = useBookingsContext();
   const [refreshing, setRefreshing] = useState(false);
   const { tab } = useLocalSearchParams();
-
-  // Refetching only happens via pull-to-refresh now (onRefresh below) — a
-  // useFocusEffect here used to silently refetch every time this screen
-  // regained focus (e.g. coming back from PayNow), which the bookings list
-  // doesn't need and just added an extra request/flash on every navigation.
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -38,28 +34,13 @@ const Index = ({ navigation }) => {
   }
 
   const tabs = [
-    {
-      id: "all",
-      label: "All Bookings",
-      content: <AllBookings navigation={navigation} refreshing={refreshing} onRefresh={onRefresh} />,
-    },
-    {
-      id: "paid",
-      label: "Paid Bookings",
-      content: <PaidBookings navigation={navigation} refreshing={refreshing} onRefresh={onRefresh} />,
-    },
-    {
-      id: "laundry",
-      label: "Laundry",
-      content: <LaundryOrdersList />,
-    },
+    { id: "bookings", label: "Bookings", content: <TripsList refreshing={refreshing} onRefresh={onRefresh} /> },
+    { id: "laundry", label: "Laundry", content: <LaundryOrdersList /> },
   ];
 
   return (
-    <View style={{ flex: 1 }}>
-      <TabPanels key={tab || "all"} tabs={tabs} initialTab={tab === "laundry" ? "laundry" : "all"} />
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
+      <TabPanels key={tab || "bookings"} tabs={tabs} initialTab={tab === "laundry" ? "laundry" : "bookings"} />
     </View>
   );
-};
-
-export default Index;
+}
