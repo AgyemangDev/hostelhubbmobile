@@ -8,7 +8,7 @@ import { onLaunchReady } from "../../utils/launchGate";
 // (router.replace) happens under the overlay rather than as it fades.
 const SETTLE_MS = 250;
 // How long the finished logo stays on screen before it fades.
-const HOLD_MS = 400;
+const HOLD_MS = 700;
 
 /**
  * The launch animation, drawn above the whole app from the first frame. It

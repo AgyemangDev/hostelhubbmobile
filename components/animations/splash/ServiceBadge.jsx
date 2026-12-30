@@ -1,18 +1,17 @@
 import React from "react";
-import { StyleSheet, View } from "react-native";
+import { Image, StyleSheet, View } from "react-native";
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
-import Icon from "../../ui/icons/Icon";
 import Text from "../../ui/typography/BaseText";
 import { palette } from "../../../constants/theme";
 import { segment } from "./timeline";
 
-const SIZE = 60;
+const SIZE = 66;
 
 /**
  * One HostelHubb service (Rooms, Transport, …) in the launch animation. It
  * pops in on a circle around the centre, then flies into the roof's peak.
  */
-export default function ServiceBadge({ t, index, count, radius, target, icon, label }) {
+export default function ServiceBadge({ t, index, count, radius, target, image, label }) {
   const angle = ((-90 + (360 / count) * index) * Math.PI) / 180;
   const x = Math.cos(angle) * radius;
   const y = Math.sin(angle) * radius;
@@ -37,7 +36,7 @@ export default function ServiceBadge({ t, index, count, radius, target, icon, la
   return (
     <Animated.View style={[styles.wrap, style]} pointerEvents="none">
       <View style={styles.circle}>
-        <Icon name={icon} size={28} color={palette.white} />
+        <Image source={image} style={styles.photo} fadeDuration={0} />
       </View>
       <Animated.View style={labelStyle}>
         <Text style={styles.label}>{label}</Text>
@@ -52,11 +51,11 @@ const styles = StyleSheet.create({
     width: SIZE,
     height: SIZE,
     borderRadius: SIZE / 2,
+    overflow: "hidden",
     backgroundColor: "rgba(255,255,255,0.14)",
-    borderWidth: 1.5,
-    borderColor: "rgba(255,255,255,0.55)",
-    alignItems: "center",
-    justifyContent: "center",
+    borderWidth: 2.5,
+    borderColor: palette.white,
   },
+  photo: { width: "100%", height: "100%" },
   label: { marginTop: 6, fontSize: 12, fontWeight: "700", color: palette.white },
 });

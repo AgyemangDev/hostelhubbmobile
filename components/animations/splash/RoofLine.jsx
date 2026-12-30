@@ -10,7 +10,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 export default function RoofLine({ t, d, length, start }) {
   // Hidden until it starts: a round cap on a zero-length dash still draws a dot.
   const props = useAnimatedProps(() => ({
-    strokeOpacity: t.value > start ? 1 : 0,
+    strokeOpacity: segment(t.value, start, start + 1) > 0 ? 1 : 0,
     strokeDashoffset: length * (1 - segment(t.value, start, start + 450)),
   }));
   return (

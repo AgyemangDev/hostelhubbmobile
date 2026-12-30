@@ -10,7 +10,7 @@ import ServiceBadge from "./ServiceBadge";
 import LogoRoof from "./LogoRoof";
 
 const STAGE = 300;
-const ORBIT = 112;
+const ORBIT = 118;
 // Where the roof's peak sits along its width (x = 313 in the traced logo).
 const PEAK = (313 - 135) / 421;
 
