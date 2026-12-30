@@ -15,7 +15,7 @@ const KINDS = [
     kind: "student",
     icon: "home-outline",
     title: "I'm moving out of my room",
-    body: "Pass your room on to another student. You're paid into your HostelHubb wallet after they move in.",
+    body: "Pass your room on to another student. You're paid into your HostelHubb wallet as soon as they pay.",
   },
   {
     kind: "agent",

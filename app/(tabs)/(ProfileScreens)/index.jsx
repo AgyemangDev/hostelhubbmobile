@@ -27,6 +27,7 @@ const ACCOUNT_LINKS = [
 
 const LEARN_LINKS = [
   { icon: "people-outline", label: "Our referral program", route: "referralInfo" },
+  { icon: "trending-up-outline", label: "Earn as a Hubclips agent", href: "/hubclips/become-agent" },
   { icon: "briefcase-outline", label: "How HostelHubb works", route: "howHostelHubbWorks" },
   { icon: "help-circle-outline", label: "About us", link: "https://hostelhubb.com" },
 ];

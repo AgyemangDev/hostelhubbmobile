@@ -2,7 +2,7 @@ import React from "react";
 import { Image, StyleSheet, View } from "react-native";
 import { Button, Card, CountBadge, DetailRow, StatusPill, Text } from "../../ui";
 import DeadlineTimer from "../../feedback/bookings/DeadlineTimer";
-import { REQUEST_STATUS, SETTLEMENT_STATUS } from "../../../constants/hubclipStatus";
+import { REQUEST_STATUS, posterSettlement } from "../../../constants/hubclipStatus";
 import { quoteClip } from "../../../constants/hubclipPricing";
 import { money } from "../../../utils/formatMoney";
 import { colors, radius, space } from "../../../constants/theme";
@@ -14,7 +14,7 @@ import { colors, radius, space } from "../../../constants/theme";
 export default function PosterRequestCard({ request, busy, onAccept, onDecline, onChat }) {
   const r = request;
   const status = REQUEST_STATUS[r.lifecycle_status] || REQUEST_STATUS.pending;
-  const held = r.settlement ? SETTLEMENT_STATUS[r.settlement.status] : null;
+  const paid = r.settlement ? posterSettlement(r.settlement, r.clip?.poster_kind) : null;
   const isAgent = r.clip?.poster_kind === "agent";
   // Before payment, work out the agent's share the same way the server will.
   const earn = r.settlement
@@ -34,7 +34,7 @@ export default function PosterRequestCard({ request, busy, onAccept, onDecline, 
             {[r.student?.first_name || "A student", r.room_type].filter(Boolean).join(" · ")}
           </Text>
         </View>
-        <StatusPill label={held ? held.label : status.label} tone={held ? held.tone : status.tone} />
+        <StatusPill label={paid ? paid.label : status.label} tone={paid ? paid.tone : status.tone} />
       </View>
 
       {pending && r.response_due_at ? <DeadlineTimer dueAt={r.response_due_at} kind="response" /> : null}
@@ -42,7 +42,7 @@ export default function PosterRequestCard({ request, busy, onAccept, onDecline, 
       {Number(earn) > 0 ? (
         <DetailRow label={isAgent ? "You earn (after HostelHubb's 2.5%)" : "You get"} value={money(earn, { decimals: 0 })} />
       ) : null}
-      {held ? <Text variant="caption" tone="secondary">{held.body}</Text> : null}
+      {paid ? <Text variant="caption" tone="secondary">{paid.body}</Text> : null}
 
       <View style={styles.actions}>
         {pending ? (

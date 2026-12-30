@@ -5,11 +5,16 @@ import { router, useLocalSearchParams } from "expo-router";
 import { Button, EmptyState, KeyboardView, Notice, ScreenHeader, Skeleton } from "../../components/ui";
 import MessageBubble from "../../components/cards/messages/MessageBubble";
 import MessageComposer from "../../components/forms/messages/MessageComposer";
+import BlockedMessageNotice from "../../components/feedback/messages/BlockedMessageNotice";
 import market, { CHAT_STREAM_PATH } from "../../services/hubclipsMarket";
 import { useAuthedEventSource } from "../../hooks/realtime/useAuthedEventSource";
 import { colors, space } from "../../constants/theme";
 
-/** One Hubclips chat. Live over the app's SSE stream; contact details are hidden by the server. */
+/**
+ * One Hubclips chat. Live over the app's SSE stream. The server checks every
+ * message; when it holds contact or payment details it sends a safety reply
+ * instead and tells the sender (blocked + notice).
+ */
 export default function Conversation() {
   const { id } = useLocalSearchParams();
   const chatId = String(id);
@@ -17,6 +22,7 @@ export default function Conversation() {
   const [messages, setMessages] = useState(null);
   const [error, setError] = useState(null);
   const [sending, setSending] = useState(false);
+  const [blockedNotice, setBlockedNotice] = useState(null);
   const [older, setOlder] = useState(true);
   const loadingOlder = useRef(false);
 
@@ -65,7 +71,9 @@ export default function Conversation() {
   const send = async (body) => {
     setSending(true);
     try {
-      add(await market.send(chatId, body));
+      const sent = await market.send(chatId, body);
+      add(sent);
+      setBlockedNotice(sent?.blocked ? sent.notice : null);
       return true;
     } catch (e) {
       Alert.alert("Not sent", e.message);
@@ -106,11 +114,12 @@ export default function Conversation() {
             onEndReachedThreshold={0.3}
             keyboardShouldPersistTaps="handled"
             ListFooterComponent={
-              <Notice tone="success" title="Stay safe">
-                Book and pay only through HostelHubb. Phone numbers and payment details are hidden here, and we hold your money until you've moved in.
+              <Notice tone="success" title="Stay safe. Keep all communication and payments on HostelHubb.">
+                Every message here is kept on record, and paying through HostelHubb means you're covered if something goes wrong.
               </Notice>
             }
           />
+          <BlockedMessageNotice notice={blockedNotice} onDismiss={() => setBlockedNotice(null)} />
           <MessageComposer onSend={send} sending={sending} />
         </KeyboardView>
       )}

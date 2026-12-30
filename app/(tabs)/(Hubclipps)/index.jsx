@@ -7,8 +7,12 @@ import FilterOverlay from "../../../components/headers/hubclipps/FilterOverlay";
 import EmptyFeedState from "../../../components/feedback/hubclipps/EmptyFeedState";
 import { AddHubclippsContext } from "../../../context/AddHubclippsContext";
 import HubClipSkeleton from "../../../components/skeletons/hubclipps/HubClipSkeleton";
+import AgentPromoSlide from "../../../components/banners/hubclipps/AgentPromoSlide";
 
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");
+// One page inviting viewers to become agents, after this many clips.
+const AGENT_PROMO_AFTER = 5;
+const AGENT_PROMO = { id: "agent-promo", promo: true };
 
 export default function HubClippsFeed() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -60,10 +64,11 @@ export default function HubClippsFeed() {
     flatListRef.current?.scrollToOffset({ offset: 0, animated: false });
   }, [linkedClip]);
 
-  const feed = useMemo(
-    () => (linkedClip ? [linkedClip, ...hubclipps.filter((c) => c.id !== linkedClip.id)] : hubclipps),
-    [linkedClip, hubclipps]
-  );
+  const feed = useMemo(() => {
+    const clips = linkedClip ? [linkedClip, ...hubclipps.filter((c) => c.id !== linkedClip.id)] : hubclipps;
+    if (clips.length < AGENT_PROMO_AFTER) return clips;
+    return [...clips.slice(0, AGENT_PROMO_AFTER), AGENT_PROMO, ...clips.slice(AGENT_PROMO_AFTER)];
+  }, [linkedClip, hubclipps]);
 
   // ─── Viewability ─────────────────────────────────────────────────────────────
   const onViewableItemsChanged = useRef(({ viewableItems }) => {
@@ -130,7 +135,9 @@ export default function HubClippsFeed() {
         onEndReachedThreshold={3}
         onViewableItemsChanged={onViewableItemsChanged}
         viewabilityConfig={viewabilityConfig}
-        renderItem={({ item, index }) => (
+        renderItem={({ item, index }) => item.promo ? (
+          <AgentPromoSlide height={SCREEN_HEIGHT} />
+        ) : (
           <HubClip
             item={item}
             height={SCREEN_HEIGHT}

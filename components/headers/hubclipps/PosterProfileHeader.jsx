@@ -39,7 +39,7 @@ export default function PosterProfileHeader({ profile }) {
       <View style={styles.safe}>
         <Icon name="shield-checkmark-outline" size={18} color={colors.success} />
         <Text variant="caption" style={{ flex: 1 }}>
-          Book and pay only through HostelHubb. We hold your payment until you've moved in.
+          Book and pay only through HostelHubb. Your payment secures the room, and you're covered if something goes wrong.
         </Text>
       </View>
     </View>

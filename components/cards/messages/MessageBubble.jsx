@@ -6,7 +6,9 @@ import { colors, radius, space } from "../../../constants/theme";
 
 /**
  * One message. mine: right-aligned ink bubble. System notes from HostelHubb
- * (accepted, paid, moved in) sit centred in grey.
+ * (accepted, paid, moved in) sit centred in grey. `replaced` is only ever set
+ * on the sender's own copy of a HostelHubb safety reply; the other person
+ * sees it as an ordinary message.
  */
 export default function MessageBubble({ message, mine }) {
   if (message.sender_role === "system") {
@@ -22,7 +24,7 @@ export default function MessageBubble({ message, mine }) {
         <Text style={{ color: mine ? colors.textInverse : colors.text }}>{message.body}</Text>
       </View>
       <Text variant="caption" tone="secondary" style={styles.time}>
-        {[clockTime(message.created_at), message.redacted ? "contact details hidden" : null].filter(Boolean).join(" · ")}
+        {[clockTime(message.created_at), mine && message.replaced ? "Safety reply sent by HostelHubb" : null].filter(Boolean).join(" · ")}
       </Text>
     </View>
   );

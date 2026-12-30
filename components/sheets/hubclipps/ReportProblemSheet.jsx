@@ -3,7 +3,7 @@ import { StyleSheet, View } from "react-native";
 import { Button, Sheet, Text, TextField } from "../../ui";
 import { space } from "../../../constants/theme";
 
-/** Tells HostelHubb something went wrong with a clip booking; the payment stays held. */
+/** Tells HostelHubb something went wrong with a clip booking. */
 export default function ReportProblemSheet({ visible, onClose, onSubmit, busy }) {
   const [text, setText] = useState("");
   const ok = text.trim().length >= 10;
@@ -21,7 +21,7 @@ export default function ReportProblemSheet({ visible, onClose, onSubmit, busy })
     >
       <View style={{ gap: space.sm }}>
         <Text tone="secondary">
-          We keep holding your payment while HostelHubb looks into it, and nobody is paid until it's sorted.
+          HostelHubb's team will look into it and contact you. If the hostel can't give you the room you paid for, you'll get a refund.
         </Text>
         <TextField
           label="What happened?"
