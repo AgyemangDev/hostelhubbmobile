@@ -26,6 +26,11 @@ export default function RightActions({ frontImage, views, clipId, clip }) {
       return;
     }
     if (opening) return;
+    // Your own clip, or a clip with no known poster: open your inbox instead.
+    if (!posterId || isMine) {
+      router.push("/messages");
+      return;
+    }
     setOpening(true);
     try {
       const conversation = await market.openChat(clipId);
@@ -72,13 +77,13 @@ export default function RightActions({ frontImage, views, clipId, clip }) {
       {clipId ? (
         <LabeledIconButton variant="onVideo" icon="paper-plane-outline" size={26} label="Share" accessibilityLabel="Share this clip" onPress={handleShare} />
       ) : null}
-      {clipId && posterId && !isMine ? (
+      {clipId ? (
         <LabeledIconButton
           variant="onVideo"
           icon="chatbubble-ellipses-outline"
           size={26}
           label="Message"
-          accessibilityLabel="Message the poster about this room"
+          accessibilityLabel={posterId && !isMine ? "Message the poster about this room" : "Open your messages"}
           onPress={handleMessage}
         />
       ) : null}

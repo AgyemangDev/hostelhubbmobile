@@ -54,15 +54,6 @@ export default function FilterOverlay({ visible, onClose, filters, onApplyFilter
           options={[{ value: "all", label: "For you" }, ...(school ? [{ value: "near", label: `Near ${school}` }] : [])]}
         />
         <View style={{ flexDirection: "row", gap: space.xs }}>
-          {auth.currentUser ? (
-            <IconButton
-              icon="chatbubbles-outline"
-              variant="onVideo"
-              accessibilityLabel="Messages"
-              onPress={() => router.push("/messages")}
-              style={styles.filterBtn}
-            />
-          ) : null}
           <IconButton
             icon="add"
             variant="floating"
