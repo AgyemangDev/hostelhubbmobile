@@ -3,6 +3,7 @@ import { Image, StyleSheet, View } from "react-native";
 import { Button, Card, CountBadge, DetailRow, StatusPill, Text } from "../../ui";
 import DeadlineTimer from "../../feedback/bookings/DeadlineTimer";
 import { REQUEST_STATUS, SETTLEMENT_STATUS } from "../../../constants/hubclipStatus";
+import { quoteClip } from "../../../constants/hubclipPricing";
 import { money } from "../../../utils/formatMoney";
 import { colors, radius, space } from "../../../constants/theme";
 
@@ -15,9 +16,12 @@ export default function PosterRequestCard({ request, busy, onAccept, onDecline, 
   const status = REQUEST_STATUS[r.lifecycle_status] || REQUEST_STATUS.pending;
   const held = r.settlement ? SETTLEMENT_STATUS[r.settlement.status] : null;
   const isAgent = r.clip?.poster_kind === "agent";
+  // Before payment, work out the agent's share the same way the server will.
   const earn = r.settlement
     ? isAgent ? r.settlement.agent_net : r.settlement.hostel_amount
-    : isAgent ? r.clip?.agent_profit : r.payment_option;
+    : isAgent
+    ? quoteClip({ kind: "agent", hostelPrice: r.clip?.hostel_price ?? Number(r.payment_option) - Number(r.clip?.agent_profit || 0), agentProfit: r.clip?.agent_profit }).agentNet
+    : r.payment_option;
   const pending = r.lifecycle_status === "pending";
 
   return (
