@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { View, Text, Image, StyleSheet, Alert } from "react-native";
+import { View, Image, StyleSheet, Alert } from "react-native";
+import Text from "../../components/ui/typography/BaseText";
 import { getAuth, sendEmailVerification, reload } from "firebase/auth";
 import { useRouter } from "expo-router";
 import { Button } from "../../components/ui";

@@ -2,7 +2,7 @@
   "expo": {
     "name": "Hostelhubb",
     "slug": "hostelhubb",
-    "version": "4.2.0",
+    "version": "4.2.1",
     "scheme": "hostelhubb",
     "platforms": [
       "ios",
@@ -18,7 +18,7 @@
       },
       "bundleIdentifier": "com.Hostelhubb.Hostelhubb",
       "googleServicesFile": "./GoogleService-Info.plist",
-      "version": "4.2.0",
+      "version": "4.2.1",
       "supportsTablet": false,
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "Hostelhubb needs access to your location to show hostels near you.",
@@ -173,6 +173,10 @@
                 "modular_headers": true
               }
             ]
+          },
+          "android": {
+            "compileSdkVersion": 36,
+            "targetSdkVersion": 36
           }
         }
       ],

@@ -1,13 +1,13 @@
 import React, { useEffect, useRef, useState, useContext } from 'react';
 import {
   StyleSheet,
-  Text,
   View,
   ScrollView,
   Animated,
   Dimensions,
-  Modal
+  Modal,
 } from 'react-native';
+import Text from '../../../../components/ui/typography/BaseText';
 import { useRouter } from 'expo-router';
 import { UserContext } from '../../../../context/UserContext';
 import { auth } from '../../../../lib/firebase/FirebaseConfig';

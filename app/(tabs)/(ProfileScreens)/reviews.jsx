@@ -1,4 +1,5 @@
-import { View, Text } from 'react-native'
+import { View } from 'react-native';
+import Text from '../../../components/ui/typography/BaseText';
 import React from 'react'
 
 const reviews = () => {

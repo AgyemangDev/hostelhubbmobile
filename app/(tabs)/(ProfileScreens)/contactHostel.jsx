@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   StyleSheet,
   Image,
   TouchableOpacity,
@@ -8,6 +7,7 @@ import {
   Linking,
   Dimensions,
 } from "react-native";
+import Text from "../../../components/ui/typography/BaseText";
 import React, { useRef } from "react";
 import { Ionicons, MaterialIcons, FontAwesome5 } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";

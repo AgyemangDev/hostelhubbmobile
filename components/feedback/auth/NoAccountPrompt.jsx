@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { View, Text, StyleSheet, Modal } from "react-native";
+import { View, StyleSheet, Modal } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { Ionicons } from "@expo/vector-icons";
 import ClientLogIn from "../../../app/(Client)/ClientLogIn";
 import { Button } from "../../ui";

@@ -1,5 +1,6 @@
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { Ionicons } from "@expo/vector-icons";
 import { Button } from "../../ui";
 import { colors, radius, space, type } from "../../../constants/theme";

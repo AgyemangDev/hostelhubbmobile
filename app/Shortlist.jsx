@@ -1,6 +1,7 @@
 // Wishlists: saved hostels and saved Hubclips.
 import React, { useContext, useMemo, useState } from "react";
-import { Platform, SafeAreaView, StyleSheet, Text, View } from "react-native";
+import { Platform, SafeAreaView, StyleSheet, View } from "react-native";
+import Text from "../components/ui/typography/BaseText";
 import { useRouter } from "expo-router";
 import SavedClipsList from "../components/lists/shortlist/SavedClipsList";
 import ShortListCardList from "../components/lists/shortlist/ShortListCardList";

@@ -1,11 +1,11 @@
 import React, { useRef, useEffect } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   Animated,
   Dimensions,
 } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Button } from "../../ui";

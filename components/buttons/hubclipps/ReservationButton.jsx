@@ -1,5 +1,6 @@
 import React, { useContext, useState } from "react";
-import { ActivityIndicator, Modal, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Modal, StyleSheet, View } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { UserContext } from "../../../context/UserContext";
 import ClientLogIn from "../../../app/(Client)/ClientLogIn";
 import { Button, PressableScale, Sheet } from "../../ui";

@@ -1,11 +1,11 @@
 import React, { useContext, useState, useEffect } from "react";
 import {
   View,
-  Text,
   StyleSheet,
   ActivityIndicator,
   ScrollView,
 } from "react-native";
+import Text from "../../../components/ui/typography/BaseText";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { UserContext } from "../../../context/UserContext";
 import { useBookingsContext } from "../../../context/BookingsContext";

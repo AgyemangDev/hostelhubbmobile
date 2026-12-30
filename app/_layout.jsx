@@ -7,15 +7,23 @@ import { checkForAppUpdates } from "../utils/update";
 import MainLayout from "../components/layout/MainLayout";
 import ReviewPromptWrapper from "../components/layout/ReviewPromptWrapper";
 import AppUpdateGate from "../components/layout/AppUpdateGate";
+import LaunchOverlay from "../components/layout/LaunchOverlay";
 import ProfilePromptsGate from "../components/layout/ProfilePromptsGate";
 import notificationService from "../lib/firebase/notificationService";
-import { AppState } from "react-native";
+import { AppState, View } from "react-native";
 import { extractReferralCode, savePendingReferral } from "../utils/referralStorage";
+import { fontFiles, setFontsReady } from "../constants/fonts";
+
+// Built once. Calling setupProviders() inside render made a new component
+// type on every render, which would remount the whole app.
+const ProvidersWrapper = setupProviders();
 
 export default function RootLayout() {
-  const [loaded] = useFonts({
-    SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
-  });
+  const [fontsLoaded, fontError] = useFonts(fontFiles);
+  // If the font files fail to load, carry on in the system font rather than
+  // leaving the app on a blank screen.
+  const loaded = fontsLoaded || Boolean(fontError);
+  setFontsReady(fontsLoaded);
 
   const [updateChecked, setUpdateChecked] = useState(false);
   const appState = useRef(AppState.currentState);
@@ -69,17 +77,22 @@ export default function RootLayout() {
     return () => subscription.remove();
   }, []);
 
-  if (!loaded || !updateChecked) return null;
+  if (!loaded) return null;
 
-  const ProvidersWrapper = setupProviders();
-
+  // The launch animation plays from the first frame, over the update check
+  // and sign-in restore, and leaves once both it and the app are done.
   return (
-    <ProvidersWrapper>
-      <MainLayout />
-      <Toast />
-      <ReviewPromptWrapper />
-      <ProfilePromptsGate />
-      <AppUpdateGate />
-    </ProvidersWrapper>
+    <View style={{ flex: 1 }}>
+      {updateChecked && (
+        <ProvidersWrapper>
+          <MainLayout />
+          <Toast />
+          <ReviewPromptWrapper />
+          <ProfilePromptsGate />
+          <AppUpdateGate />
+        </ProvidersWrapper>
+      )}
+      <LaunchOverlay />
+    </View>
   );
 }

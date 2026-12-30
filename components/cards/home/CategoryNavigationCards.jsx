@@ -1,5 +1,6 @@
 import React from "react";
-import { View, Text, StyleSheet, ImageBackground, Dimensions } from "react-native";
+import { View, StyleSheet, ImageBackground, Dimensions } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { useRouter } from "expo-router";
 import { PressableScale } from "../../ui";
 import { colors } from "../../../constants/theme";

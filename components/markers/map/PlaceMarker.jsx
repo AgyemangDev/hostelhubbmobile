@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { Marker } from "react-native-maps";
 import { Ionicons } from "@expo/vector-icons";
 import { priceTag } from "../../../utils/mapFormat";

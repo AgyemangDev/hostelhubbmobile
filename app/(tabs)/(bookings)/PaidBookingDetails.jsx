@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
-import { View, Text, ScrollView, Image, ActivityIndicator, StyleSheet } from "react-native";
+import { View, ScrollView, Image, ActivityIndicator, StyleSheet } from "react-native";
+import Text from "../../../components/ui/typography/BaseText";
 import { useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { UserContext } from "../../../context/UserContext";

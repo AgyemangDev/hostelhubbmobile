@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Image, Modal, ScrollView, StatusBar, StyleSheet, Text, View } from "react-native";
+import { Image, Modal, ScrollView, StatusBar, StyleSheet, View } from "react-native";
+import Text from "../../components/ui/typography/BaseText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";

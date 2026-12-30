@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { UserContext } from "../../context/UserContext";
 import { hasPendingLink, needsLogin, savePendingLink, takePendingRoute, toAppRoute } from "../../utils/links";
 import { auth } from "../../lib/firebase/FirebaseConfig";
+import { markLaunchReady } from "../../utils/launchGate";
 
 export default function MainLayout() {
   const router = useRouter();
@@ -37,6 +38,7 @@ export default function MainLayout() {
   useEffect(() => {
     if (isLoading) return;
     SplashScreen.hideAsync();
+    markLaunchReady();
 
     if (user && isProfileIncomplete) {
       router.replace("/ProfileUpdate");

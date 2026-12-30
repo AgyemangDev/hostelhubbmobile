@@ -9,7 +9,8 @@
 //   bottom  price + caption, white Reserve pill         (ReservationButton)
 // A soft light sweeps across the frame while the play button pulses.
 import React, { useEffect, useRef } from "react";
-import { Animated, Dimensions, Easing, Platform, StyleSheet, Text, View } from "react-native";
+import { Animated, Dimensions, Easing, Platform, StyleSheet, View } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { LinearGradient } from "expo-linear-gradient";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Skeleton } from "../../ui";

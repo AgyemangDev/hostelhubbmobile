@@ -5,8 +5,8 @@ import {
   StyleSheet,
   Dimensions,
   ScrollView,
-  Text,
 } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { PressableScale } from "../../ui";
 import { colors } from "../../../constants/theme";
 

@@ -11,6 +11,8 @@
 //   - Status colours are for status only (amber = needs action, red = problem).
 //   - Prices are always the full price the student pays, fees included.
 
+import { font } from "./fonts";
+
 export const palette = {
   green50: "#EFFAF7",
   green100: "#DAF6ED",
@@ -34,6 +36,7 @@ export const palette = {
   red700: "#B42318",
   gold: "#C89116",
   whatsapp: "#25D366",
+  logoRed: "#B00000", // the logo's own red: splash and logo only, never UI
 };
 
 export const colors = {
@@ -68,18 +71,19 @@ export const space = { xxs: 4, xs: 8, sm: 12, md: 16, lg: 20, xl: 24, xxl: 32, x
 
 export const radius = { sm: 8, md: 12, lg: 16, xl: 20, pill: 999 };
 
-// System fonts by default. To ship the brand face, add Manrope with
-// expo-font in app/_layout.jsx and set `family` below.
-const family = undefined;
+// Plus Jakarta Sans, loaded in app/_layout.jsx (see constants/fonts.js). Each
+// weight is its own family, so tokens name the family and carry no fontWeight
+// (a fontWeight on top would make Android fake-bold an already bold face).
+const f = (weight) => ({ fontFamily: font(weight) });
 export const type = {
-  display: { fontFamily: family, fontSize: 28, lineHeight: 34, fontWeight: "800", letterSpacing: -0.4 },
-  title: { fontFamily: family, fontSize: 22, lineHeight: 28, fontWeight: "800", letterSpacing: -0.2 },
-  heading: { fontFamily: family, fontSize: 17, lineHeight: 22, fontWeight: "700" },
-  body: { fontFamily: family, fontSize: 15, lineHeight: 21, fontWeight: "500" },
-  bodyStrong: { fontFamily: family, fontSize: 15, lineHeight: 21, fontWeight: "700" },
-  caption: { fontFamily: family, fontSize: 13, lineHeight: 18, fontWeight: "500" },
-  label: { fontFamily: family, fontSize: 12, lineHeight: 16, fontWeight: "700", letterSpacing: 0.3 },
-  price: { fontFamily: family, fontSize: 17, lineHeight: 22, fontWeight: "800" },
+  display: { ...f(800), fontSize: 28, lineHeight: 34, letterSpacing: -0.4 },
+  title: { ...f(800), fontSize: 22, lineHeight: 28, letterSpacing: -0.2 },
+  heading: { ...f(700), fontSize: 17, lineHeight: 22 },
+  body: { ...f(500), fontSize: 15, lineHeight: 21 },
+  bodyStrong: { ...f(700), fontSize: 15, lineHeight: 21 },
+  caption: { ...f(500), fontSize: 13, lineHeight: 18 },
+  label: { ...f(700), fontSize: 12, lineHeight: 16, letterSpacing: 0.3 },
+  price: { ...f(800), fontSize: 17, lineHeight: 22 },
 };
 
 export const elevation = {

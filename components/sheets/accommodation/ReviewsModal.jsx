@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useContext } from "react";
-import { Modal, View, Text, StyleSheet, ScrollView } from "react-native";
+import { Modal, View, StyleSheet, ScrollView } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { Ionicons } from "@expo/vector-icons";
 import { ReviewsContext } from "../../../context/ReviewsContext";
 import { EmptyState, IconButton } from "../../ui";

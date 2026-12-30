@@ -1,5 +1,6 @@
 import React from "react";
-import { FlatList, Text, StyleSheet } from "react-native";
+import { FlatList, StyleSheet } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import PaidBookingCard from "../../cards/bookings/PaidBookingCard";
 import StorageBookingCard from "../../cards/bookings/StorageBookingCard";
 import TransportBookingCard from "../../cards/bookings/TransportBookingCard";

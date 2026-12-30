@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from "react-native";
+import { View, StyleSheet, ScrollView } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import StepSelectAccommodationScreen from './StepSelectAccommodationScreen';
 import { Button } from "../../ui";
 import { colors } from "../../../constants/theme";

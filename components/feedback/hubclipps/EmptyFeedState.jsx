@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useContext } from "react";
-import { View, Text, StyleSheet, Animated } from "react-native";
+import { View, StyleSheet, Animated } from "react-native";
+import Text from "../../ui/typography/BaseText";
 
 export default function NoAccommodationScreen() {
 

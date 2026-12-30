@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View, ActivityIndicator, FlatList, SafeAreaView, StatusBar } from 'react-native';
+import { StyleSheet, View, ActivityIndicator, FlatList, SafeAreaView, StatusBar } from 'react-native';
+import Text from '../../../../components/ui/typography/BaseText';
 import React, { useContext, useEffect, useState } from 'react';
 import { UserContext } from '../../../../context/UserContext';
 import DataOrderCard from '../../../../components/cards/shop/DataOrderCard';

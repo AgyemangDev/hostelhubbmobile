@@ -1,5 +1,7 @@
 import React, { useContext, useRef, useState } from "react";
-import { ActivityIndicator, Alert, Keyboard, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Alert, Keyboard, ScrollView, StyleSheet, View } from "react-native";
+import Text from "../../../components/ui/typography/BaseText";
+import TextInput from "../../../components/ui/typography/BaseTextInput";
 import { SafeAreaView } from "react-native-safe-area-context";
 import MapView from "react-native-maps";
 import * as Location from "expo-location";

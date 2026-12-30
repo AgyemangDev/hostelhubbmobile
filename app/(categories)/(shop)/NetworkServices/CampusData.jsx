@@ -3,9 +3,9 @@ import {
   ScrollView,
   StyleSheet,
   View,
-  Text,
   ActivityIndicator,
 } from "react-native";
+import Text from "../../../../components/ui/typography/BaseText";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import PackageCard from "../../../../components/cards/shop/PackageCard";

@@ -1,6 +1,7 @@
 "use client";
 import React, { useContext, useEffect, useMemo, useState } from "react";
-import { View, Text, ScrollView, StyleSheet, Alert, ActivityIndicator } from "react-native";
+import { View, ScrollView, StyleSheet, Alert, ActivityIndicator } from "react-native";
+import Text from "../components/ui/typography/BaseText";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocalSearchParams, useRouter } from "expo-router";

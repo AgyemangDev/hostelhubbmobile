@@ -1,5 +1,6 @@
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { View, StyleSheet } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import TicketCard from "./TicketCard";
 import TicketDivider from "./TicketDivider";
 import TicketTab from "../../badges/transport/TicketTab";

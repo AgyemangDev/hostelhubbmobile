@@ -1,12 +1,12 @@
 import React, { useState, useEffect,useContext } from "react";
 import {
   StyleSheet,
-  Text,
   View,
   TouchableOpacity,
   Platform,
   ScrollView,
 } from "react-native";
+import Text from "../../components/ui/typography/BaseText";
 import { useNavigation } from "expo-router";
 
 import SocialAuthButtons from "../../components/buttons/auth/SocialAuthButtons";

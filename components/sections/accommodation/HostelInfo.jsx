@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import {
   View,
-  Text,
   StyleSheet,
   Animated,
   Easing,
@@ -9,6 +8,7 @@ import {
   Platform,
   UIManager,
 } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import OpenBook3D from "../../../assets/icons/open_book.png";
 import CloseBook3D from "../../../assets/icons/closed_book.png";
 import ScheduleTile from "../../cards/accommodation/ScheduleTile";

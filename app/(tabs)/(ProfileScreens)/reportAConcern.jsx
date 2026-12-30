@@ -1,5 +1,7 @@
 import React, { useState } from "react";
-import { ScrollView, Text, TextInput, Linking, Alert } from "react-native";
+import { ScrollView, Linking, Alert } from "react-native";
+import Text from "../../../components/ui/typography/BaseText";
+import TextInput from "../../../components/ui/typography/BaseTextInput";
 import styles from "../../../assets/Styles/ReportAConcernStyles";
 import { Button, KeyboardView } from "../../../components/ui";
 import { colors } from "../../../constants/theme";

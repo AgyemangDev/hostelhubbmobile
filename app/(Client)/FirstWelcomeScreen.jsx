@@ -1,12 +1,12 @@
 import React, { useState, useRef } from "react";
 import {
   View,
-  Text,
   Image,
   FlatList,
   StyleSheet,
   Dimensions,
 } from "react-native";
+import Text from "../../components/ui/typography/BaseText";
 import { useRouter } from "expo-router";
 import { Button } from "../../components/ui";
 import { colors } from "../../constants/theme";
@@ -26,14 +26,14 @@ const slides = [
     title: "Store with Ease",
     description:
       "Securely store your items during breaks with Hostelhubb's trusted Storage System.",
-    image: require("../../assets/images/Storage.gif"),
+    image: require("../../assets/images/storage-welcome.gif"),
   },
   {
     id: "3",
     title: "Laundry and Student Essentials",
     description:
       "Free laundry pickup and delivery for KNUST students, plus everyday must-haves from the student shop.",
-    image: require("../../assets/images/Laundry.gif"),
+    image: require("../../assets/images/laundry-welcome.gif"),
     photo: true,
   },
   {

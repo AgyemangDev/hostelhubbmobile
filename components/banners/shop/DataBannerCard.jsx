@@ -2,12 +2,12 @@
 import React from "react";
 import {
   View,
-  Text,
   Image,
   StyleSheet,
   Dimensions,
   Platform,
 } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { useRouter } from "expo-router";
 import { BlurView } from "expo-blur";
 import { Button, PressableScale } from "../../ui";

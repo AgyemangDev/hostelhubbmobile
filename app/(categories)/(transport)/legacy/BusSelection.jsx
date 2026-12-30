@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import {
   View,
-  Text,
   ScrollView,
   StyleSheet,
 } from "react-native";
+import Text from "../../../../components/ui/typography/BaseText";
 import axios from "axios";
 import BusCard from "../../../../components/cards/transport/BusCard";
 import BusCardSkeleton from "../../../../components/skeletons/transport/BusCardSkeleton";

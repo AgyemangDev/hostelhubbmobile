@@ -1,7 +1,6 @@
 import React, { useState, useContext } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   Alert,
   ScrollView,
@@ -10,6 +9,7 @@ import {
   Linking,
   ActivityIndicator,
 } from "react-native";
+import Text from "../../../components/ui/typography/BaseText";
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import CheckoutButton from '../../../components/buttons/shop/CheckoutButton';

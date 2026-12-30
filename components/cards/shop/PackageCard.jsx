@@ -73,7 +73,8 @@
 // });
 
 import React from "react";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { View, StyleSheet, TouchableOpacity } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { ExternalLink } from "@/components/ui/links/ExternalLink";
 import { PressableScale } from "../../ui";
 import { colors } from "../../../constants/theme";

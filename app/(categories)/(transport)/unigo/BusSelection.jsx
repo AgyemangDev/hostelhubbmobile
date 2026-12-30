@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { Modal, RefreshControl, SafeAreaView, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Modal, RefreshControl, SafeAreaView, ScrollView, StyleSheet, View } from "react-native";
+import Text from "../../../../components/ui/typography/BaseText";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import BusCard from "../../../../components/cards/transport/BusCard";

@@ -3,13 +3,13 @@ import React from "react";
 import {
   ActivityIndicator,
   View,
-  Text,
   StyleSheet,
   ScrollView,
   Image,
   SafeAreaView,
   StatusBar,
 } from "react-native";
+import Text from "../../../components/ui/typography/BaseText";
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Button, Divider, FadeIn, ScreenHeader, StatusPill, Timeline, Eyebrow } from "../../../components/ui";

@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet, Image, Alert } from "react-native";
+import { View, StyleSheet, Image, Alert } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { useCart } from '../../../context/CartContext';
 import { IconButton, QuantityStepper } from "../../ui";
 import { colors } from "../../../constants/theme";

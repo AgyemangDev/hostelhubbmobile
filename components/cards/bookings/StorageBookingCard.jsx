@@ -1,5 +1,6 @@
 // StorageBookingCard.jsx
-import { View, Text, StyleSheet, Image, Alert } from "react-native";
+import { View, StyleSheet, Image, Alert } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useContext, useState } from "react";

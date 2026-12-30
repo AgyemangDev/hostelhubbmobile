@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import {
   StyleSheet,
-  Text,
   View,
   Image,
   Alert,
   Platform,
   ScrollView,
 } from "react-native";
+import Text from "../../components/ui/typography/BaseText";
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { auth } from '../../lib/firebase/FirebaseConfig';
 import { sendPasswordResetEmail } from 'firebase/auth';

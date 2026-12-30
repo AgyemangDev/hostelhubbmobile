@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
-import { View, StyleSheet, ActivityIndicator, Text, ScrollView, RefreshControl } from "react-native";
+import { View, StyleSheet, ActivityIndicator, ScrollView, RefreshControl } from "react-native";
+import Text from "../../../components/ui/typography/BaseText";
 import PaidBookingList from "../../../components/lists/bookings/PaidBookingList";
 import { useBookingsContext } from "../../../context/BookingsContext";
 import { PLATFORM_MARKUP_RATE } from "../../../constants/bookingConstants";

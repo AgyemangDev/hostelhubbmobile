@@ -4,8 +4,17 @@
 // (Material 3) theme, so every Paper component the app uses comes out in our
 // colours: brand green for the main action, ink for "selected", quiet greys
 // for everything else.
-import { MD3LightTheme } from "react-native-paper";
+import { MD3LightTheme, configureFonts } from "react-native-paper";
 import { colors, palette } from "./theme";
+import { font } from "./fonts";
+
+// Every Paper text style (button labels, inputs, chips) in Plus Jakarta Sans,
+// at the weight Material asks for.
+const fonts = configureFonts({
+  config: Object.fromEntries(
+    Object.entries(MD3LightTheme.fonts).map(([variant, style]) => [variant, { ...style, fontFamily: font(style.fontWeight) }])
+  ),
+});
 
 const flat = colors.surface;
 
@@ -14,6 +23,7 @@ export const paperTheme = {
   // Paper multiplies this for each component (buttons x5, cards x3). Our
   // wrappers set exact radii from theme.radius, this is only the fallback.
   roundness: 4,
+  fonts,
   colors: {
     ...MD3LightTheme.colors,
     primary: colors.brand,

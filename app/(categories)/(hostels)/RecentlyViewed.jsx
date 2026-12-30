@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import Text from '../../../components/ui/typography/BaseText';
 import React, { useEffect, useState } from 'react';
 import CardListScreen from '../../../components/lists/accommodation/CardListScreen';
 import { getRecentlyViewedHostels } from '../../../utils/recentlyViewedUtils';

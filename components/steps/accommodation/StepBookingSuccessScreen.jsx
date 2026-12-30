@@ -1,11 +1,11 @@
 import React, { useEffect, useRef } from "react";
 import {
   View,
-  Text,
   ScrollView,
   Animated,
   StyleSheet,
 } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import LottieView from "lottie-react-native";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { Button } from "../../ui";

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, ScrollView, StyleSheet, Text, Alert } from 'react-native';
+import { View, ScrollView, StyleSheet, Alert } from 'react-native';
+import Text from '../../../components/ui/typography/BaseText';
 import { useLocalSearchParams } from 'expo-router';
 import { useCart } from '../../../context/CartContext';
 import ProductImages from '../../../components/media/shop/ProductImages';

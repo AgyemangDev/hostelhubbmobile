@@ -1,5 +1,6 @@
 import React from "react";
-import { Linking, Text, View } from "react-native";
+import { Linking, View } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { Button, Sheet } from "../../ui";
 import { colors, space, type } from "../../../constants/theme";
 

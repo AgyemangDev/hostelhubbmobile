@@ -1,7 +1,12 @@
 import React, { useContext, useState } from "react";
 import {
-  View, ScrollView, StyleSheet, Platform, Alert, Text,
+  View,
+  ScrollView,
+  StyleSheet,
+  Platform,
+  Alert,
 } from "react-native";
+import Text from "../../../../components/ui/typography/BaseText";
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

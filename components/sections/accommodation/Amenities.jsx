@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import {
   View,
-  Text,
   StyleSheet,
   Modal,
   ScrollView,
 } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { formatAmenities, renderAmenityIcon } from "../../../utils/amenityHelpers";
 import { Button } from "../../ui";

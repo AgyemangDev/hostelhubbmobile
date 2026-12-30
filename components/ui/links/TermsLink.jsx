@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
+import Text from '../typography/BaseText';
 import { ExternalLink } from "@/components/ui/links/ExternalLink";
 import { colors } from "../../../constants/theme";
 

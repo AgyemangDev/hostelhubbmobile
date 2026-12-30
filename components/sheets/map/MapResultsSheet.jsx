@@ -1,5 +1,6 @@
 import React, { forwardRef, useMemo } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import BottomSheet, { BottomSheetFlatList } from "@gorhom/bottom-sheet";
 import MapListingCard from "../../cards/map/MapListingCard";
 import { colors, space } from "../../../constants/theme";

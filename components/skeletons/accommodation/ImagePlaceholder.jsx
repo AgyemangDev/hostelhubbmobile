@@ -1,5 +1,6 @@
 import { colors } from "../../../constants/theme";
-import { View, Text,StyleSheet } from 'react-native'
+import { View, StyleSheet } from 'react-native';
+import Text from '../../ui/typography/BaseText';
 import React from 'react'
 
 const PlaceHolderCard = () => {

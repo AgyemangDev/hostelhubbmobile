@@ -1,7 +1,8 @@
 // screens/SearchScreen.jsx - USE CONTEXT
 
 import React, { useContext } from "react";
-import { View, StyleSheet, Text, SafeAreaView, Platform, Keyboard } from "react-native";
+import { View, StyleSheet, SafeAreaView, Platform, Keyboard } from "react-native";
+import Text from "../components/ui/typography/BaseText";
 import { colors, space, type } from "../constants/theme";
 import { AccommodationContext } from "../context/AccommodationContext";
 import CardListScreen from "../components/lists/accommodation/CardListScreen";

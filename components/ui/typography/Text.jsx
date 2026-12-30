@@ -1,6 +1,7 @@
 import React from "react";
 import { Text as PaperText } from "react-native-paper";
 import { colors, type } from "../../../constants/theme";
+import { withFont } from "../../../constants/fonts";
 
 const variants = {
   display: type.display,
@@ -36,5 +37,5 @@ const defaultTone = { eyebrow: "secondary" };
  */
 export default function Text({ variant = "body", tone, style, ...props }) {
   const color = tones[tone || defaultTone[variant] || "default"];
-  return <PaperText style={[variants[variant] || variants.body, { color }, style]} {...props} />;
+  return <PaperText style={withFont([variants[variant] || variants.body, { color }, style])} {...props} />;
 }

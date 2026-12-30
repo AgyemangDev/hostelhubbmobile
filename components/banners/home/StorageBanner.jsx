@@ -1,4 +1,5 @@
-import { View, Text, Image, StyleSheet, Dimensions, Platform } from "react-native";
+import { View, Image, StyleSheet, Dimensions, Platform } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { useRouter } from "expo-router";
 import { Feather } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";

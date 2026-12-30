@@ -1,5 +1,6 @@
 import React from "react";
-import { View, Text, Image, StyleSheet } from "react-native";
+import { View, Image, StyleSheet } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { QuantityStepper } from "../../ui";
 import { colors } from "../../../constants/theme";
 

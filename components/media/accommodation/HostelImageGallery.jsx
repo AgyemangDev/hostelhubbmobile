@@ -4,8 +4,8 @@ import {
   StyleSheet,
   FlatList,
   Dimensions,
-  Text,
 } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { Image as ExpoImage } from "expo-image";
 import PlaceHolderCard from "../../skeletons/accommodation/ImagePlaceholder";
 import { useRouter } from "expo-router";

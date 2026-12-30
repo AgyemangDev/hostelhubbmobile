@@ -8,8 +8,8 @@ import {
   Platform,
   StatusBar,
   Animated,
-  Text,
 } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { useNavigation } from "@react-navigation/native";
 
 import { shareUrl } from "../../../utils/links";

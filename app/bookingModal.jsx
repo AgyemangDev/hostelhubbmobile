@@ -1,5 +1,6 @@
 import React, { useContext, useState, useMemo } from "react";
-import { View, Text, Alert, SafeAreaView, StyleSheet } from "react-native";
+import { View, Alert, SafeAreaView, StyleSheet } from "react-native";
+import Text from "../components/ui/typography/BaseText";
 import { useLocalSearchParams, useRouter } from "expo-router";
 
 import { UserContext } from "../context/UserContext";

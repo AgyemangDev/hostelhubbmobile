@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Image, StyleSheet, Text, View } from "react-native";
+import { Image, StyleSheet, View } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { Button, PressableScale, QuantityStepper, Sheet } from "../../ui";
 import { money } from "../../../utils/formatMoney";
 import { colors, radius, space, type } from "../../../constants/theme";

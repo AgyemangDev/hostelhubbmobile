@@ -1,5 +1,6 @@
 // src/components/ProductCard.jsx
-import { View, Text, Image, StyleSheet, Dimensions } from "react-native";
+import { View, Image, StyleSheet, Dimensions } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { useRouter } from 'expo-router';
 import { useCart } from '../../../context/CartContext';
 import { Button, PressableScale } from "../../ui";

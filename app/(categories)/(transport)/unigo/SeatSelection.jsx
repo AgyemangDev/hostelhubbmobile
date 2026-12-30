@@ -4,8 +4,8 @@ import {
   ScrollView,
   StatusBar,
   View,
-  Text,
 } from "react-native";
+import Text from "../../../../components/ui/typography/BaseText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import BusHeader from "../../../../components/headers/transport/BusHeader";

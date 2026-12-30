@@ -1,6 +1,7 @@
 // TransportBookingCard.jsx
 import React, { useEffect, useMemo, useState } from "react";
-import { View, Text, Image, StyleSheet, Platform } from "react-native";
+import { View, Image, StyleSheet, Platform } from "react-native";
+import Text from "../../ui/typography/BaseText";
 import { Ionicons } from "@expo/vector-icons";
 import { money } from "../../../utils/formatMoney";
 import { useResumePayment } from "../../../hooks/transport/useResumePayment";

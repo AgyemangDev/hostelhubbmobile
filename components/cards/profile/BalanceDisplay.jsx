@@ -1,5 +1,6 @@
 import React from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
+import Text from '../../ui/typography/BaseText';
 import { MaterialIcons } from '@expo/vector-icons';
 import { colors } from "../../../constants/theme";
 
